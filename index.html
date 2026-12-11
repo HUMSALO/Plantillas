@@ -1938,6 +1938,25 @@ body.en-incidente .contenedor { overflow-anchor: none; }
     line-height: 1.35;
 }
 
+/* ===== Imputado: Scanear (azul) / Cargando (amarillo) / Limpiar (verde) + miniaturas ===== */
+#moduloDrogas .inc-scan-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 2px 8px; }
+#moduloDrogas .inc-scan { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; cursor: pointer;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; padding: 6px 2px; color: var(--accent); }
+#moduloDrogas .inc-scan.cargando { color: #e6a800; cursor: progress; }
+#moduloDrogas .inc-scan.listo { color: #0b8043; }
+#moduloDrogas .inc-scan:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+#moduloDrogas .inc-scan-mini { display: flex; gap: 8px; margin-left: auto; }
+#moduloDrogas .inc-scan-mini img { width: 56px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid var(--outline);
+    cursor: zoom-in; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#moduloDrogas .inc-scan-estado { flex: 1 1 100%; font-size: 12px; color: #6b7280; }
+#moduloDrogas .inc-scan-estado:empty { display: none; }
+#moduloDrogas .inc-scan-estado.error { color: var(--borrar); }
+#incScanVista { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.88); pointer-events: none; }
+#incScanVista.on { display: flex; }
+#incScanVista img { max-width: 94vw; max-height: 88vh; object-fit: contain; border-radius: 8px; animation: incScanZoom .15s ease-out; }
+@keyframes incScanZoom { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
 /* Marca de agua de versión */
 #marcaVersion { position: fixed; top: 4px; right: 8px; z-index: 9999; pointer-events: none;
     font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #1f2937; opacity: 0.28; user-select: none; }
@@ -2020,7 +2039,7 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
 </head>
 
 <body>
-<div id="marcaVersion" aria-hidden="true">V17</div>
+<div id="marcaVersion" aria-hidden="true">V18</div>
 <div class="contenedor">
 
 <!-- ================= MÓDULO DATOS ================= -->
@@ -2207,6 +2226,12 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
 <section class="inc-card cerrada" data-sec="imputado" style="--c:#1b6ef3">
     <h2 class="inc-titulo" role="button" tabindex="0" aria-expanded="false"><span class="inc-nombre">Imputado</span><span class="inc-resumen"></span><i class="inc-chev"></i></h2>
     <div class="inc-cuerpo">
+    <div class="inc-scan-wrap">
+        <span id="incScanBtn" class="inc-scan" role="button" tabindex="0">Scanear</span>
+        <span id="incScanMini" class="inc-scan-mini"></span>
+        <span id="incScanEstado" class="inc-scan-estado"></span>
+    </div>
+    <input type="file" id="incScanFile" accept="image/*" multiple style="display:none">
     <div class="grupo-lugar">
         <input id="nombre" placeholder="NOMBRE IMPUTADO" oninput="this.value=this.value.toUpperCase()">
     </div>
@@ -4776,13 +4801,18 @@ const App = {
         obtenerOficial(nombre) {
             return App.Data.oficiales.find(x => (x.nombre || "").toUpperCase() === (nombre || "").toUpperCase());
         },
-        mostrarOficialForms(nombre) {
+        nombreOficialForms(nombre) {
             let oficial = this.obtenerOficial(nombre);
-            return oficial ? `${oficial.nombre || ""} / CONTRASEÑA:${oficial.clave || ""}`.toUpperCase() : (nombre || "").toUpperCase();
+            return oficial ? (oficial.nombre || "").toUpperCase() : (nombre || "").toUpperCase();
         },
+        obtenerClaveOficial(nombre) {
+            let oficial = this.obtenerOficial(nombre);
+            return oficial ? String(oficial.clave || "").trim().toUpperCase() : "";
+        },
+        // El formulario pide un número: solo dígitos (sin guiones ni espacios)
         obtenerCedulaOficial(nombre) {
             let oficial = this.obtenerOficial(nombre);
-            return oficial ? (oficial.cedula || "").toUpperCase() : "";
+            return oficial ? String(oficial.cedula || "").replace(/\D/g, "") : "";
         },
         formatearDateTimeLocal(dt) {
             if (!dt) return "";
@@ -9492,7 +9522,7 @@ ${val("consReporAcciones")}
         },
 
         Forms: {
-            camposIncidente: ["NOMBRE DEL IMPUTADO", "CÉDULA IMPUTADO", "NACIONALIDAD", "FECHA NACIMIENTO IMPUTADO", "TIPO Y CANTIDAD DE DROGA O ARMA", "DESCRIPCIÓN HECHOS Y DILIGENCIAS", "LUGAR DEL SUCESO", "HORA", "FECHA", "OFICIAL ACTUANTE", "CÉDULA OFICIAL ACTUANTE", "OFICIAL ASISTENTE", "CÉDULA OFICIAL ASISTENTE", "GRUPO"],
+            camposIncidente: ["NOMBRE DEL IMPUTADO", "CÉDULA IMPUTADO", "NACIONALIDAD", "FECHA NACIMIENTO IMPUTADO", "TIPO Y CANTIDAD DE DROGA O ARMA", "DESCRIPCIÓN HECHOS Y DILIGENCIAS", "LUGAR DEL SUCESO", "HORA", "FECHA", "OFICIAL ACTUANTE", "CLAVE SIT", "CÉDULA OFICIAL ACTUANTE", "OFICIAL ASISTENTE", "CÉDULA OFICIAL ASISTENTE", "GRUPO"],
             // Numeración del formulario del link (solo Incidente)
             etiquetasIncidente: {
                 "NOMBRE DEL IMPUTADO": "1. NOMBRE DEL IMPUTADO",
@@ -9505,16 +9535,17 @@ ${val("consReporAcciones")}
                 "HORA": "21. HORA",
                 "FECHA": "22. FECHA",
                 "OFICIAL ACTUANTE": "23. OFICIAL ACTUANTE",
-                "CÉDULA OFICIAL ACTUANTE": "24. CÉDULA OFICIAL ACTUANTE",
-                "OFICIAL ASISTENTE": "25. OFICIAL ASISTENTE",
-                "CÉDULA OFICIAL ASISTENTE": "26. CÉDULA OFICIAL ASISTENTE",
-                "GRUPO": "27. GRUPO DE TRABAJO AL QUE PERTENECE"
+                "CLAVE SIT": "24. CLAVE SIT",
+                "CÉDULA OFICIAL ACTUANTE": "25. CÉDULA OFICIAL ACTUANTE",
+                "OFICIAL ASISTENTE": "26. OFICIAL ASISTENTE",
+                "CÉDULA OFICIAL ASISTENTE": "27. CÉDULA OFICIAL ASISTENTE",
+                "GRUPO": "28. GRUPO DE TRABAJO AL QUE PERTENECE"
             },
             // Orden (índices de camposIncidente) con y sin "llenado con portapapeles"
-            ordenNormalIncidente: [0,1,2,3,4,5,6,7,8,9,10,11,12,13],
-            ordenPortapapelesIncidente: [3,8,"SEP",0,1,2,4,5,6,7,9,10,11,12,13],
+            ordenNormalIncidente: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14],
+            ordenPortapapelesIncidente: [3,8,"SEP",0,1,2,4,5,6,7,9,10,11,12,13,14],
             modoPortapapeles: (function(){ try { return localStorage.getItem('formsModoPortapapeles') === '1'; } catch(e) { return false; } })(),
-            camposAprehension: ["NOMBRE DEL IMPUTADO", "CÉDULA IMPUTADO", "NACIONALIDAD", "FECHA NACIMIENTO IMPUTADO", "NOMBRE DEL DELITO", "DESCRIPCIÓN DE HECHOS", "TIPO DE CAPTURA", "NÚMERO DE EXPEDIENTE", "ASESOR LEGAL", "LUGAR DEL SUCESO", "FECHA", "HORA", "OFICIAL ACTUANTE", "CÉDULA OFICIAL ACTUANTE", "OFICIAL ASISTENTE", "CÉDULA OFICIAL ASISTENTE", "GRUPO"],
+            camposAprehension: ["NOMBRE DEL IMPUTADO", "CÉDULA IMPUTADO", "NACIONALIDAD", "FECHA NACIMIENTO IMPUTADO", "NOMBRE DEL DELITO", "DESCRIPCIÓN DE HECHOS", "TIPO DE CAPTURA", "NÚMERO DE EXPEDIENTE", "ASESOR LEGAL", "LUGAR DEL SUCESO", "FECHA", "HORA", "OFICIAL ACTUANTE", "CLAVE SIT", "CÉDULA OFICIAL ACTUANTE", "OFICIAL ASISTENTE", "CÉDULA OFICIAL ASISTENTE", "GRUPO"],
             moduloActual: '',
             ventanaForms: null,
             avisoFormsMostrado: false,
@@ -9588,11 +9619,12 @@ ${val("consReporAcciones")}
                     6: lugar.value, 
                     7: hora, 
                     8: fecha,
-                    9: App.Utilidades.mostrarOficialForms(oficialActuante.value),
-                    10: App.Utilidades.obtenerCedulaOficial(oficialActuante.value),
-                    11: oficialAsistente.value, 
-                    12: App.Utilidades.obtenerCedulaOficial(oficialAsistente.value),
-                    13: grupo.value
+                    9: App.Utilidades.nombreOficialForms(oficialActuante.value),
+                    10: App.Utilidades.obtenerClaveOficial(oficialActuante.value),
+                    11: App.Utilidades.obtenerCedulaOficial(oficialActuante.value),
+                    12: oficialAsistente.value, 
+                    13: App.Utilidades.obtenerCedulaOficial(oficialAsistente.value),
+                    14: grupo.value
                 };
                 for(let i in mapVal) { let el = document.getElementById(`datoForms${i}`); if(el && !el.value) el.value = mapVal[i] || ""; }
             },
@@ -9645,11 +9677,12 @@ ${val("consReporAcciones")}
                     9: lugarPlantilla.value, 
                     10: fecha, 
                     11: hora,
-                    12: App.Utilidades.mostrarOficialForms(plantillaActuante.value),
-                    13: App.Utilidades.obtenerCedulaOficial(plantillaActuante.value),
-                    14: plantillaAsistente.value, 
-                    15: App.Utilidades.obtenerCedulaOficial(plantillaAsistente.value),
-                    16: grupo.value
+                    12: App.Utilidades.nombreOficialForms(plantillaActuante.value),
+                    13: App.Utilidades.obtenerClaveOficial(plantillaActuante.value),
+                    14: App.Utilidades.obtenerCedulaOficial(plantillaActuante.value),
+                    15: plantillaAsistente.value, 
+                    16: App.Utilidades.obtenerCedulaOficial(plantillaAsistente.value),
+                    17: grupo.value
                 };
                 for(let i in mapVal) { let el = document.getElementById(`datoForms${i}`); if(el && !el.value) el.value = mapVal[i] || ""; }
             },
@@ -9804,7 +9837,7 @@ ${val("consReporAcciones")}
                     return d && String(d.value || "").trim() !== "";
                 });
                 // Con LLENADO CON PORTAPAPELES activo (Incidente): primero el 4 y el 22 (índices 3 y 8),
-                // y luego el resto en el mismo orden de siempre (27 → 1).
+                // y luego el resto en el mismo orden de siempre (28 → 1).
                 if(this.moduloActual === 'incidente' && this.modoPortapapeles) {
                     let prioridad = ["3", "8"];
                     let primeros = prioridad.filter(n => lista.includes(n));
@@ -10197,6 +10230,379 @@ window.onload = () => {
         setTimeout(function(){ if(document.activeElement === t) centrar(t); }, 320);
     });
     actualizar();
+})();
+</script>
+
+<script>
+/* ===== Imputado: escaneo de cédula (1 o 2 fotos) que llena nombre, cédula y fecha de nacimiento ===== */
+(function(){
+    var btn = document.getElementById('incScanBtn');
+    var file = document.getElementById('incScanFile');
+    var estado = document.getElementById('incScanEstado');
+    var mini = document.getElementById('incScanMini');
+    if(!btn || !file) return;
+    var CAMPOS = { nombre: 'nombre', cedula: 'cedula', nacimiento: 'fechaNacimientoIncidente' };
+
+    const MESES = {ENE:1,FEB:2,MAR:3,ABR:4,MAY:5,JUN:6,JUL:7,AGO:8,SET:9,SEP:9,OCT:10,NOV:11,DIC:12};
+    const IGNORAR = /REPUBLICA|REPÚBLICA|COSTA|RICA|TRIBUNAL|SUPREMO|ELECCIONES|CEDULA|CÉDULA|IDENTIDAD|FECHA|NACIMIENTO|VENCE|VENCIMIENTO|NACIONALIDAD|SEXO|DOCUMENTO|CIUDADANO|COSTARRICENSE|APELLIDOS?|NOMBRE|CONOCIDO|COMO|PADRE|MADRE|DOMICILIO|ESTADO|CIVIL|NO\./;
+
+    // Reduce la foto (máx. 1200 px, no se amplía) y mejora el contraste para que el OCR sea rápido y lea mejor
+    function prepararImagen(img){
+      const objetivo = 1200;
+      const esc = Math.min(1, objetivo / Math.max(img.width, img.height));
+      const w = Math.round(img.width * esc), h = Math.round(img.height * esc);
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, w, h);
+      const d = ctx.getImageData(0, 0, w, h), p = d.data;
+      for (let i = 0; i < p.length; i += 4){
+        let g = 0.299*p[i] + 0.587*p[i+1] + 0.114*p[i+2];
+        g = (g - 128) * 1.4 + 128;
+        g = g < 0 ? 0 : g > 255 ? 255 : g;
+        p[i] = p[i+1] = p[i+2] = g;
+      }
+      ctx.putImageData(d, 0, 0);
+      return c;
+    }
+
+    function pad(n){ return String(n).padStart(2,'0'); }
+
+    // CÉDULA: 9 números (con o sin espacios/guiones entre ellos): 702480348, 7 0248 0348, 7-0248-0348
+    function buscarCedula(texto){
+      for (const l of texto.split('\n')){
+        const m = l.match(/(?<!\d)(\d)[\s\-.]*(\d{4})[\s\-.]*(\d{4})(?!\d)/);
+        if (m) return m[1] + m[2] + m[3];
+      }
+      // respaldo: línea que, sumando sus números, da exactamente 9 dígitos
+      for (const l of texto.split('\n')){
+        const d = l.replace(/\D/g, '');
+        if (d.length === 9) return d;
+      }
+      return '';
+    }
+
+    // FECHA DE NACIMIENTO: 2 dígitos, 2 dígitos y 4 dígitos (28 12 1998, 28/12/1998, 28-12-1998)
+    //  - Si aparece la etiqueta "Fecha de nacimiento", toma la primera fecha válida que sigue a la etiqueta.
+    //  - Toda fecha con año posterior a 2009 se ignora (es la de vencimiento).
+    //  - Sin etiqueta (o si no hay fecha después de ella) usa la fecha válida más antigua del texto.
+    const ANIO_MAX_NACIMIENTO = 2009;
+    function fechasValidas(texto){
+      const re = /(?<!\d)(\d{2})[\s\/\-.]*(\d{2})[\s\/\-.]*(\d{4})(?!\d)/g;
+      const hoy = new Date(), validas = [];
+      let m;
+      while ((m = re.exec(texto))){
+        const d = +m[1], mes = +m[2], a = +m[3];
+        if (mes < 1 || mes > 12 || d < 1 || a < 1900 || a > ANIO_MAX_NACIMIENTO) continue;   // año > 2009: vencimiento
+        const dt = new Date(a, mes - 1, d);
+        if (dt.getMonth() !== mes - 1 || dt.getDate() !== d) continue;   // día que no existe (ej. 31/02)
+        const edad = (hoy - dt) / 31557600000;
+        if (edad >= 0 && edad <= 120) validas.push({d, m: mes, a});
+      }
+      return validas;
+    }
+    function buscarNacimiento(texto){
+      const fmt = f => `${pad(f.d)}/${pad(f.m)}/${f.a}`;
+      const et = texto.match(/fecha\s+de\s+nac\w*|nacimiento/i);
+      if (et){
+        const despues = fechasValidas(texto.slice(et.index + et[0].length));
+        if (despues.length) return fmt(despues[0]);
+      }
+      const todas = fechasValidas(texto);
+      if (!todas.length) return '';
+      return fmt(todas.sort((x, y) => x.a - y.a)[0]);
+    }
+
+    // NOMBRE POR ETIQUETAS: "Nombre:", "1° Apellido:", "2º Apellido:"
+    //  - Si hay "Apellido": hacia atrás toma 1 o 2 palabras en mayúscula (los nombres) y se detiene si encuentra "cédula" o un número
+    //    (así no entra "COSTA RICA"); hacia adelante toma 1 o 2 palabras en mayúscula (los apellidos) y se detiene en "Cc" / "Conocido como".
+    //  - Si hay "Nombre:": toma hasta 4 palabras en mayúscula que sigan (también se detiene en "Cc" / "Conocido como").
+    //  - Entre las dos opciones se queda con la que encontró más palabras (si empatan, la de "Apellido"). Si no hay etiquetas, devuelve [].
+    function nombrePorEtiquetas(texto){
+      const ENC = new RegExp('^(?:' + IGNORAR.source + ')$');
+      const tk = [...texto.matchAll(/[A-Za-zÁÉÍÓÚÑÜáéíóúñü]+|\d+/g)].map(m => m[0]);
+      const valida = t => /^[A-ZÁÉÍÓÚÑÜ]{3,}$/.test(t) && !ENC.test(t);
+      const corte = t => /^(cc|conocido|como)$/i.test(t);
+      const adelante = (desde, max) => {
+        const out = [];
+        for (let i = desde; i < tk.length && out.length < max; i++){
+          if (corte(tk[i])) break;
+          if (valida(tk[i])) out.push(tk[i]);
+        }
+        return out;
+      };
+
+      let B = [];
+      const ap = tk.findIndex(t => /^apellidos?$/i.test(t));
+      if (ap >= 0){
+        let ini = ap - 1;
+        while (ini >= 0 && /^(1|2|er|do|primer|segundo)$/i.test(tk[ini])) ini--;   // salta el "1°" / "2º" de la etiqueta
+        const atras = [];
+        for (let i = ini; i >= 0 && atras.length < 2; i--){
+          const t = tk[i];
+          if (/\d/.test(t) || /^c[eé]dula$/i.test(t) || /^nombre$/i.test(t) || corte(t)) break;
+          if (valida(t)) atras.unshift(t);
+        }
+        B = atras.concat(adelante(ap + 1, 2));
+      }
+
+      let A = [];
+      const nb = tk.findIndex(t => /^nombre$/i.test(t));
+      if (nb >= 0) A = adelante(nb + 1, 4);
+
+      return B.length >= A.length ? B : A;
+    }
+
+    // NOMBRE: primero por etiquetas; si la foto no las trae, usa palabras con 3 o más mayúsculas seguidas, en orden de lectura
+    // (nombre, nombre, apellido, apellido). Se detiene al llegar a 4 o cuando ya empezó el nombre y deja de detectar.
+    function buscarNombre(texto){
+      const porEtiqueta = nombrePorEtiquetas(texto);
+      if (porEtiqueta.length) return porEtiqueta.join(' ');
+      const ENCABEZADO = new RegExp('^(?:' + IGNORAR.source + ')$');   // solo títulos impresos en mayúscula de la cédula
+      const out = [];
+      let vacias = 0;
+      for (const l of texto.split('\n')){
+        const palabras = (l.match(/[A-ZÁÉÍÓÚÑÜ]{3,}/g) || []).filter(w => !ENCABEZADO.test(w));
+        if (palabras.length){
+          vacias = 0;
+          for (const w of palabras){ if (out.length < 4) out.push(w); }
+          if (out.length >= 4) break;
+        } else if (out.length){
+          if (++vacias >= 2) break;
+        }
+      }
+      return out.join(' ');
+    }
+
+    // ---- Dos formatos de pantalla/papel (no son la foto de la cédula) ----
+    // Primera línea con 3+ mayúsculas seguidas: devuelve todas las palabras en mayúscula de esa línea (nombre completo, largo libre)
+    function nombreEnLinea(texto){
+      const ENCABEZADO = new RegExp('^(?:' + IGNORAR.source + '|SOLICITUD|CERTIFICACIONES|CERTIFICACION|CERTIFICACIÓN)$');
+      for (const l of texto.split('\n')){
+        if (!/[A-ZÁÉÍÓÚÑÜ]{3,}/.test(l)) continue;
+        const pal = (l.match(/[A-ZÁÉÍÓÚÑÜ]{2,}/g) || []).filter(w => !ENCABEZADO.test(w));
+        if (pal.some(w => w.length >= 3)) return pal.join(' ');
+      }
+      return '';
+    }
+
+    // Formato A: "Criterios de búsqueda: Identificación=" + cédula; el nombre en mayúscula va abajo
+    function leerCriterios(texto){
+      const et = texto.match(/Identificaci[oó]n\s*[=:]?/i);
+      const resto = et ? texto.slice(et.index + et[0].length) : texto;
+      const m = resto.match(/(?<!\d)(\d)[\s\-.]*(\d{4})[\s\-.]*(\d{4})(?!\d)/);
+      const cedula = m ? m[1] + m[2] + m[3] : buscarCedula(texto);
+      const debajo = m ? resto.slice(m.index + m[0].length) : resto;
+      return {cedula, nombre: nombreEnLinea(debajo), nacimiento: buscarNacimiento(texto)};
+    }
+
+    // Formato B: página del TSE "SOLICITUD DE CERTIFICACIONES" (el OCR suele dejar los valores separados de sus etiquetas)
+    function leerTSE(texto){
+      const cedula = buscarCedula(texto);
+      const ets = [...texto.matchAll(/Identificaci[oó]n\s*:/gi)];
+      const despues = ets.length ? texto.slice(ets[ets.length - 1].index + ets[ets.length - 1][0].length) : texto;
+      const nombre = nombreEnLinea(despues) || nombreEnLinea(texto);
+      return {cedula, nombre, nacimiento: buscarNacimiento(texto)};
+    }
+
+    // Decide qué formato es la imagen
+    function analizar(texto){
+      if (/criterios\s+de\s+b[uú]sq|Identificaci[oó]n\s*=/i.test(texto)) return {tipo: 'criterios', ...leerCriterios(texto)};
+      if (/SOLICITUD\s+DE\s+CERTIFIC/i.test(texto)) return {tipo: 'tse', ...leerTSE(texto)};
+      return {tipo: 'cedula', nombre: buscarNombre(texto), cedula: buscarCedula(texto), nacimiento: buscarNacimiento(texto)};
+    }
+
+
+    // Junta lo leído en las fotos. Con 2 fotos: la que trae la fecha de nacimiento (reverso) aporta SOLO la fecha;
+    // la otra (frente) aporta SOLO nombre y cédula. Con 1 foto se usa todo lo que traiga.
+    function fusionar(resultados){
+      if (resultados.length < 2){
+        const r = resultados[0] || {};
+        return {nombre: r.nombre || '', cedula: r.cedula || '', nacimiento: r.nacimiento || '', roles: [], tipo: r.tipo};
+      }
+      const comp = resultados.findIndex(r => r.tipo === 'criterios' || r.tipo === 'tse');
+      if (comp >= 0){                                  // pantalla/página con todos los datos: se usa completa y lo que falte se toma de la otra foto
+        const r = resultados[comp], o = resultados[1 - comp];
+        const roles = ['', '']; roles[comp] = r.tipo === 'tse' ? 'PÁGINA TSE: todos los datos' : 'CRITERIOS DE BÚSQUEDA: todos los datos';
+        return {nombre: r.nombre || o.nombre, cedula: r.cedula || o.cedula, nacimiento: r.nacimiento || o.nacimiento, roles, tipo: r.tipo};
+      }
+      const FR = 'FRENTE: solo nombre y cédula', RV = 'REVERSO: solo fecha de nacimiento';
+      const conFecha = resultados.map((r, i) => r.nacimiento ? i : -1).filter(i => i >= 0);
+      let rev = -1;
+      if (conFecha.length === 1) rev = conFecha[0];
+      else if (conFecha.length === 2){                 // fecha en ambas: el reverso es la que no trae cédula
+        const sinCed = conFecha.filter(i => !resultados[i].cedula);
+        rev = sinCed.length === 1 ? sinCed[0] : 1;
+      }
+      if (rev < 0){                                    // ninguna trae fecha: el frente es la que trae cédula
+        const k = resultados.findIndex(r => r.cedula), fr = k >= 0 ? k : 0;
+        const roles = ['', '']; roles[fr] = FR;
+        return {nombre: resultados[fr].nombre, cedula: resultados[fr].cedula, nacimiento: '', roles};
+      }
+      const fr = 1 - rev, roles = ['', ''];
+      roles[fr] = FR; roles[rev] = RV;
+      return {nombre: resultados[fr].nombre, cedula: resultados[fr].cedula, nacimiento: resultados[rev].nacimiento, roles};
+    }
+
+
+
+    var N_LECTORES = 2;                      // las 2 fotos se leen en paralelo
+    var lectores = [], listoLectores = null, ocupado = false, enUso = 0, mostrandoPrecarga = false;
+    var prog = [0, 0], urlsMini = [];
+
+    // ---- Vista ampliada: se ve mientras se mantiene tocada la miniatura ----
+    var vista = document.createElement('div');
+    vista.id = 'incScanVista';
+    vista.innerHTML = '<img alt="Foto ampliada">';
+    document.body.appendChild(vista);
+    var vistaImg = vista.firstChild, temporizador = null;
+    function ocultarVista(){ clearTimeout(temporizador); vista.classList.remove('on'); }
+
+    function msg(t, error){ estado.textContent = t || ''; estado.classList.toggle('error', !!error); }
+    function estadoBtn(cls, texto){ btn.className = 'inc-scan' + (cls ? ' ' + cls : ''); btn.textContent = texto; }
+
+    function limpiarMiniaturas(){
+        ocultarVista();
+        vistaImg.removeAttribute('src');
+        mini.innerHTML = '';
+        urlsMini.forEach(function(u){ URL.revokeObjectURL(u); });
+        urlsMini = [];
+    }
+    function ponerMiniaturas(urls){
+        urls.forEach(function(u, i){
+            var im = document.createElement('img');
+            im.src = u; im.alt = 'Foto ' + (i + 1); im.draggable = false;
+            im.addEventListener('pointerdown', function(e){
+                try{ im.setPointerCapture(e.pointerId); }catch(_){}
+                clearTimeout(temporizador);
+                temporizador = setTimeout(function(){ vistaImg.src = u; vista.classList.add('on'); }, 120);
+            });
+            ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(ev){ im.addEventListener(ev, ocultarVista); });
+            im.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+            mini.appendChild(im);
+        });
+    }
+
+    // ---- Lector de texto (Tesseract): se carga al abrir la tarjeta y se reutiliza ----
+    var promesaTess = null;
+    function cargarTesseract(){
+        if(window.Tesseract) return Promise.resolve();
+        if(promesaTess) return promesaTess;
+        promesaTess = new Promise(function(ok, mal){
+            var s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js';
+            s.onload = ok;
+            s.onerror = function(){ promesaTess = null; mal(new Error('No cargó el lector de texto (Tesseract). Revisa tu internet o que la página permita scripts externos')); };
+            document.head.appendChild(s);
+        });
+        return promesaTess;
+    }
+    function actualizarProgreso(i, m){
+        if(m.status !== 'recognizing text' || !enUso) return;
+        prog[i] = m.progress;
+        var suma = 0; for(var k = 0; k < enUso; k++) suma += prog[k];
+        msg('Leyendo texto… ' + Math.round(suma / enUso * 100) + '%');
+    }
+    function iniciarLectores(){
+        if(listoLectores) return listoLectores;
+        listoLectores = (async function(){
+            await cargarTesseract();
+            lectores = await Promise.all(Array.from({length: N_LECTORES}, function(_, i){
+                return Tesseract.createWorker('spa', 1, {logger: function(m){ actualizarProgreso(i, m); }});
+            }));
+        })();
+        listoLectores.catch(function(){ listoLectores = null; });   // si falla, el próximo intento reintenta
+        return listoLectores;
+    }
+    function precargar(){
+        if(listoLectores || ocupado) return;
+        mostrandoPrecarga = true;
+        msg('Cargando lector de texto…');
+        iniciarLectores()
+            .then(function(){ if(mostrandoPrecarga && !ocupado){ mostrandoPrecarga = false; msg(''); } })
+            .catch(function(){ if(mostrandoPrecarga && !ocupado){ mostrandoPrecarga = false; msg('No se pudo cargar el lector de texto. Revisa tu conexión a internet.', true); } });
+    }
+
+    async function leerFoto(url, k){
+        var img = new Image();
+        await new Promise(function(ok, mal){ img.onload = ok; img.onerror = function(){ mal(new Error('No se pudo abrir la foto')); }; img.src = url; });
+        var lienzo = prepararImagen(img);
+        if(!lectores.length) msg('Cargando lector de texto…');
+        await iniciarLectores();
+        var res = await lectores[k % N_LECTORES].recognize(lienzo);
+        lienzo.width = lienzo.height = 0;            // libera memoria
+        var texto = (res.data && res.data.text) || '';
+        return Object.assign({texto: texto}, analizar(texto));
+    }
+
+    function poner(id, valor){
+        var el = document.getElementById(id); if(!el) return;
+        el.value = valor || '';
+        el.dispatchEvent(new Event('input', {bubbles: true}));
+    }
+
+    async function escanear(archivos){
+        ocupado = true; mostrandoPrecarga = false;
+        limpiarMiniaturas();
+        estadoBtn('cargando', 'Cargando...');
+        msg('Preparando imagen…');
+        enUso = archivos.length; prog[0] = prog[1] = 0;
+        try{
+            urlsMini = archivos.map(function(a){ return URL.createObjectURL(a); });
+            ponerMiniaturas(urlsMini);
+            var resultados = await Promise.all(urlsMini.map(function(u, k){ return leerFoto(u, k); }));   // en paralelo
+            var f = fusionar(resultados);
+            f.tipo = f.tipo || 'cedula';
+            poner(CAMPOS.nombre, f.nombre);
+            poner(CAMPOS.cedula, f.cedula);
+            poner(CAMPOS.nacimiento, f.nacimiento);
+            var faltan = [];
+            if(!f.nombre) faltan.push('nombre');
+            if(!f.cedula) faltan.push('cedula');
+            if(!f.nacimiento) faltan.push('fecha nacimiento');
+            msg(faltan.length ? 'No se encontró: ' + faltan.join(', ') : '', faltan.length > 0);
+            estadoBtn('listo', 'Limpiar');
+        }catch(e){
+            console.error(e);
+            limpiarMiniaturas();
+            msg('No se pudo escanear: ' + ((e && e.message) || e) + '. Revisa tu conexión a internet y prueba con otra foto.', true);
+            estadoBtn('', 'Scanear');
+        }finally{
+            enUso = 0; ocupado = false;
+        }
+    }
+
+    function limpiar(){
+        poner(CAMPOS.nombre, '');
+        poner(CAMPOS.cedula, '');
+        poner(CAMPOS.nacimiento, '');
+        limpiarMiniaturas();
+        msg('');
+        estadoBtn('', 'Scanear');
+    }
+
+    function tocar(){
+        if(ocupado) return;
+        if(btn.classList.contains('listo')) limpiar();
+        else file.click();
+    }
+    btn.addEventListener('click', tocar);
+    btn.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tocar(); } });
+    file.addEventListener('change', function(){
+        var todas = Array.prototype.slice.call(file.files || []);
+        file.value = '';
+        if(!todas.length) return;
+        escanear(todas.slice(0, 2));
+    });
+
+    // Solo se usa desde dentro de la tarjeta: al abrirla se prepara el lector; al cerrarla se oculta la vista ampliada
+    var tarjeta = btn.closest('.inc-card');
+    if(tarjeta){
+        new MutationObserver(function(){
+            if(tarjeta.classList.contains('cerrada')) ocultarVista(); else precargar();
+        }).observe(tarjeta, {attributes: true, attributeFilter: ['class']});
+    }
 })();
 </script>
 </body>
