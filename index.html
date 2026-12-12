@@ -1938,7 +1938,31 @@ body.en-incidente .contenedor { overflow-anchor: none; }
     line-height: 1.35;
 }
 
-/* ===== Imputado: Scanear (azul) / Cargando (amarillo) / Limpiar (verde) + miniaturas ===== */
+
+/* ===== LIBRO DROGAS: libro de dos páginas, celdas tipo Excel ===== */
+#libroDrogasVista { position: fixed; inset: 0; z-index: 100001; background: #e5e7eb; display: flex; flex-direction: column; color: #0f172a; }
+#libroDrogasVista .ld-barra { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--surface, #fff); border-bottom: 1px solid var(--outline, #cbd5e1); }
+#libroDrogasVista .ld-barra b { flex: 1; font-size: 13px; text-align: center; color: var(--text, #0f172a); }
+#libroDrogasVista .ld-btn { margin: 0; width: auto; height: 30px; padding: 0 10px; font-size: 11px; border-radius: 8px; background: var(--accent); color: #fff; }
+#libroDrogasVista .ld-z { background: var(--surface, #fff); color: var(--accent); border: 1.5px solid var(--accent); }
+#libroDrogasVista .ld-ayuda { font-size: 10px; font-weight: 700; color: #64748b; padding: 4px 10px; text-align: center; }
+#libroDrogasVista .ld-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 8px; touch-action: pan-x pan-y; }
+#libroDrogasVista .ld-sizer { position: relative; }
+#libroDrogasVista .ld-libro { display: inline-flex; align-items: stretch; transform-origin: 0 0; box-shadow: 0 4px 14px rgba(0,0,0,.25); border-radius: 6px; background: #fff; }
+#libroDrogasVista .ld-pag { background: #fff; padding: 8px; }
+#libroDrogasVista .ld-pag-izq { border-radius: 6px 0 0 6px; background: linear-gradient(to right, #fff 90%, #e2e8f0); }
+#libroDrogasVista .ld-pag-der { border-radius: 0 6px 6px 0; background: linear-gradient(to left, #fff 90%, #e2e8f0); }
+#libroDrogasVista .ld-lomo { width: 6px; background: linear-gradient(to right, #94a3b8, #cbd5e1, #94a3b8); }
+#libroDrogasVista .ld-tabla { border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+#libroDrogasVista .ld-tabla th, #libroDrogasVista .ld-tabla td { border: 1px solid #94a3b8; padding: 7px 10px; text-align: left; height: 34px; box-sizing: border-box; }
+#libroDrogasVista .ld-tabla th { background: #f1f5f9; font-weight: 800; }
+#libroDrogasVista .ld-tabla td { background: #fff; cursor: pointer; }
+#libroDrogasVista .ld-tabla tr.ld-verde td { background: #bbf7d0; }
+#libroDrogasVista .ld-vivo { font-variant-numeric: tabular-nums; color: #1d4ed8; font-weight: 700; }
+#libroDrogasVista .ld-h { font-variant-numeric: tabular-nums; }
+#libroDrogasVista .ld-vacio { display: inline-block; padding: 30px 10px; font-weight: 700; color: #64748b; }
+
+/* ===== Imputado: Escaner (azul) / Cargando (amarillo) / Limpiar (verde) + miniaturas ===== */
 #moduloDrogas .inc-scan-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 2px 8px; }
 #moduloDrogas .inc-scan { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; cursor: pointer;
     user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; padding: 6px 2px; color: var(--accent); }
@@ -2039,7 +2063,7 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
 </head>
 
 <body>
-<div id="marcaVersion" aria-hidden="true">V18</div>
+<div id="marcaVersion" aria-hidden="true">V19</div>
 <div class="contenedor">
 
 <!-- ================= MÓDULO DATOS ================= -->
@@ -2227,7 +2251,7 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
     <h2 class="inc-titulo" role="button" tabindex="0" aria-expanded="false"><span class="inc-nombre">Imputado</span><span class="inc-resumen"></span><i class="inc-chev"></i></h2>
     <div class="inc-cuerpo">
     <div class="inc-scan-wrap">
-        <span id="incScanBtn" class="inc-scan" role="button" tabindex="0">Scanear</span>
+        <span id="incScanBtn" class="inc-scan" role="button" tabindex="0">Escaner</span>
         <span id="incScanMini" class="inc-scan-mini"></span>
         <span id="incScanEstado" class="inc-scan-estado"></span>
     </div>
@@ -2650,7 +2674,7 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
         <span id="custodiaContador">0 / 0</span>
         <div class="custodia-sup-btns">
             <button type="button" id="btnFechasCustodia" class="btn-fechas-custodia" onclick="App.Modulos.Custodia.alternarFechas()">BUSCAR POR FECHA</button>
-            <button type="button" id="btnActualizarCustodia" class="btn-actualizar-custodia" onclick="App.Modulos.Custodia.actualizarManual()">ACTUALIZAR</button>
+            <button type="button" id="btnLibroDrogas" class="btn-actualizar-custodia" onclick="App.Modulos.Custodia.abrirLibroDrogas(this)">LIBRO DROGAS</button>
         </div>
     </div>
 
@@ -3709,7 +3733,7 @@ const App = {
      *  SINCRONIZACIÓN CON GOOGLE SHEETS (Google Apps Script)
      * ============================================================ */
     Sync: {
-        URL_API: "https://script.google.com/macros/s/AKfycbxG4PJhY9dBdfhZA-5555wdKNXClKDNKG_DT6orZ2GYbCkviIzZn084WRVZUs6FImm6/exec",
+        URL_API: "https://script.google.com/macros/s/AKfycbzWnN7I73kvsIX_4t35oxNhp1IjZubynzoDDz56_cOm-VKRk80FFWUj4mWRTBtakEXA/exec",
 
         activo() {
             return this.URL_API && this.URL_API.indexOf("https://") === 0;
@@ -8367,7 +8391,7 @@ ${val("consReporAcciones")}
             estadoActivo(v) {
                 if(v === true) return true;
                 let t = String(v == null ? "" : v).trim().toUpperCase();
-                return t === "SI" || t === "SÍ" || t === "TRUE" || t === "1" || t === "X";
+                return t === "SI" || t === "SÍ" || t === "TRUE" || t === "1" || t === "X" || /^S[IÍ]\s/.test(t);
             },
 
             // Toque en una tarjeta: la selecciona y muestra la barra flotante.
@@ -8504,6 +8528,7 @@ ${val("consReporAcciones")}
             alternarEstado(campo) {
                 let r = this.registroSeleccionado;
                 if(!r) return;
+                if(campo === "listoEntregado") { this._marcarEntregado(r, !this.estadoActivo(r.listoEntregado)); return; }
                 if(!r.id) { alert("NO SE PUDO IDENTIFICAR EL REGISTRO"); return; }
                 let div = this._divSeleccionado;
                 let antes = this.estadoActivo(r[campo]);
@@ -8573,6 +8598,7 @@ ${val("consReporAcciones")}
                     let listaContrav = "";
                     let bebidasTxt = "";
                     let alertaDocs = "";
+                    let hayDroga = false;
                     let conBotonAprehension = false;
                     try {
                         let drogaJSON = r.droga || "";
@@ -8594,10 +8620,12 @@ ${val("consReporAcciones")}
                                 let tiposArma = App.Utilidades.tiposArmaDecomiso(soloArmas, "ARMA");
                                 listaTipos = [...tiposDroga, ...tiposArma, ...(soloDinero.length ? ["EFECTIVO"] : []), ...(bebidas.length ? ["BEBIDA ALCOHÓLICA"] : [])].join(", ");
                                 
+                                hayDroga = soloDrogas.length > 0;
                                 let objDroga = soloDrogas.map(d => {
                                     let c = String(d.cantidad || "1").padStart(2, "0");
                                     let p = (d.presentacion || "").toUpperCase();
-                                    return p ? `${c} ${p}` : c;
+                                    let t = (d.tipo || "").toUpperCase();
+                                    return [c, p, "APARENTE", t].filter(Boolean).join(" ");
                                 });
                                 
                                 let objArma = soloArmas.map(d => App.Utilidades.armaTextoCC(d));
@@ -8618,14 +8646,15 @@ ${val("consReporAcciones")}
                     // Si es solo contravención no hay decomiso: se muestra el tipo de parte
                     let esSoloC = App.Utilidades.soloContravTodas(r);
                     let filasDec = (!esSoloC && (listaTipos || listaObjetos || !listaContrav))
-                        ? fila("DECOMISO DE:", listaTipos) + fila("OBJETO DECOMISADO:", listaObjetos) : "";
+                        ? fila("OBJETO DECOMISADO:", listaObjetos) : "";
                     let filaContrav = listaContrav ? (fila((filasDec || esSoloC) ? "CONTRAVENCIÓN:" : "TIPO DE PARTE:", listaContrav) + ((esSoloC && bebidasTxt) ? fila("BEBIDA ALCOHÓLICA:", bebidasTxt) : "")) : "";
                     div.innerHTML = `<div class="cc-texto">` +
                         filasDec +
                         filaContrav +
-                        fila((!filasDec && listaContrav) ? "LUGAR:" : "LUGAR DE DECOMISO:", r.lugar) +
+                        fila((!filasDec && listaContrav) ? "LUGAR:" : "DECOMISADO EN:", r.lugar) +
                         `<div class="cc-fila"><span class="cc-et">FECHA:</span> ${U(App.Utilidades.formatearFechaDMA(r.fecha))} &nbsp;&nbsp; <span class="cc-et">HORA:</span> ${U(r.hora)}</div>` +
                         fila("IMPUTADO:", r.nombre) +
+                        ((hayDroga && !esSoloC) ? fila("OFENDIDO:", "SALUD PÚBLICA") : "") +
                         fila(esSoloC ? "OFICIAL ACTUANTE:" : "ENTREGADO POR:", r.oficialActuante) +
                         (alertaDocs ? `<div class="cc-alerta">ALERTA: ESTO DEBE IR EN OTRA CADENA DE CUSTODIA<br>${U(alertaDocs)}</div>` : "") +
                         `</div>`;
@@ -8729,6 +8758,184 @@ ${val("consReporAcciones")}
                 this._tRefresco = Date.now();
                 let liberar = () => { this._refrescando = false; };
                 Promise.resolve(this.filtrarPorRango(tIni, tFin, { silencioso: true })).then(liberar, liberar);
+            },
+
+            // ===== LIBRO DROGAS: una fila por cada droga decomisada de la lista actual =====
+            _filasLibroDrogas() {
+                let U = v => String(v == null ? "" : v).toUpperCase();
+                let filas = [];
+                (this.registros || []).forEach(r => {
+                    let txt = String(r.droga || "");
+                    if(!txt.startsWith("[")) return;
+                    let arr;
+                    try { arr = JSON.parse(txt); } catch(e) { return; }
+                    if(!Array.isArray(arr)) return;
+                    arr.filter(d => !d.esArma && (d.tipo || "").toUpperCase() !== "ARMA" && !App.Utilidades.esContravEnt(d) && !App.Utilidades.esDineroEnt(d))
+                       .forEach(d => {
+                            let c = String(d.cantidad || "1").padStart(2, "0");
+                            let p = (d.presentacion || "").toUpperCase();
+                            filas.push({
+                                r: r,
+                                nombre: U(r.nombre),
+                                tipo: U(d.tipo),
+                                cantidad: p ? `${c} ${p}` : c,
+                                fechaDecomiso: U(App.Utilidades.formatearFechaDMA(r.fecha)),
+                                oficial: U(r.oficialActuante)
+                            });
+                       });
+                });
+                return filas;
+            },
+
+            // Hora y fecha en que se marcó ENTREGADO: van dentro de la misma celda, "SI 12/12/2026 16:05:33"
+            _entregaDe(r) {
+                if(!this.estadoActivo(r.listoEntregado)) return null;
+                let m = String(r.listoEntregado || "").match(/(\d{1,2}\/\d{1,2}\/\d{4})\s+(\d{1,2}:\d{2}(?::\d{2})?)/);
+                return { f: m ? m[1] : "—", h: m ? m[2] : "—" };
+            },
+
+            // Marca / desmarca ENTREGADO: al marcar guarda SI + fecha y hora del toque; al quitar guarda NO
+            _marcarEntregado(r, on) {
+                if(!r || !r.id) { alert("NO SE PUDO IDENTIFICAR EL REGISTRO"); return; }
+                let antes = r.listoEntregado;
+                let n = new Date(), p2 = x => String(x).padStart(2, "0");
+                let valor = on
+                    ? `SI ${p2(n.getDate())}/${p2(n.getMonth() + 1)}/${n.getFullYear()} ${p2(n.getHours())}:${p2(n.getMinutes())}:${p2(n.getSeconds())}`
+                    : "NO";
+                let pintar = () => {
+                    let div = document.querySelectorAll("#listaCadenaCustodia .itemGuardado")[this.registros.indexOf(r)];
+                    if(this.registroSeleccionado === r) this.actualizarBarra();
+                    this._pintarEstado(r, div);
+                    if(this._libroRefrescar) this._libroRefrescar();
+                };
+                r.listoEntregado = valor;
+                pintar();
+                this._guardando++;
+                let fin = () => { this._guardando = Math.max(0, this._guardando - 1); };
+                let revertir = () => {
+                    r.listoEntregado = antes;
+                    pintar();
+                    alert("NO SE PUDO GUARDAR. VERIFIQUE SU CONEXIÓN.");
+                };
+                App.Sync.post("actualizarEnvioIncidente", { id: r.id, campo: "listoEntregado", valor: valor }).then(res => {
+                    fin();
+                    if(res && res.ok) { this.refrescarSilencioso(); return; }
+                    revertir();
+                }, () => { fin(); revertir(); });
+            },
+
+            abrirLibroDrogas(btn) {
+                if(btn) this._rebotar(btn);
+                let esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                let filas = this._filasLibroDrogas();
+                let izq = ["NOMBRE IMPUTADO", "TIPO DE DROGA", "CANTIDAD DE DROGA", "FECHA DE DECOMISO"];
+                let der = ["OFICIAL ENTREGA", "HORA DE ENTREGA", "FECHA DE ENTREGA", "LINK PARTE"];
+
+                let viejo = document.getElementById("libroDrogasVista");
+                if(viejo) viejo.remove();
+                if(this._libroTimer) { clearInterval(this._libroTimer); this._libroTimer = null; }
+
+                let pagina = (cab, celdas) =>
+                    `<table class="ld-tabla"><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
+                    filas.map((f, i) => `<tr data-i="${i}">${celdas(f).map(c => `<td${c.cls ? ` class="${c.cls}"` : ""}>${esc(c.t)}</td>`).join("")}</tr>`).join("") +
+                    `</tbody></table>`;
+
+                let v = document.createElement("div");
+                v.id = "libroDrogasVista";
+                v.innerHTML =
+                    `<div class="ld-barra"><button type="button" class="ld-btn ld-volver">← VOLVER</button><b>📒 LIBRO DROGAS</b>` +
+                    `<button type="button" class="ld-btn ld-z ld-menos">−</button><button type="button" class="ld-btn ld-z ld-ajustar">AJUSTAR</button><button type="button" class="ld-btn ld-z ld-mas">+</button></div>` +
+                    `<div class="ld-ayuda">${filas.length} FILA${filas.length === 1 ? "" : "S"} · TOCA UN RENGLÓN PARA MARCAR ENTREGADO · PELLIZCA PARA ZOOM</div>` +
+                    `<div class="ld-scroll"><div class="ld-sizer">` + (filas.length
+                        ? `<div class="ld-libro">` +
+                          `<div class="ld-pag ld-pag-izq">${pagina(izq, f => [{t: f.nombre}, {t: f.tipo}, {t: f.cantidad}, {t: f.fechaDecomiso}])}</div>` +
+                          `<div class="ld-lomo"></div>` +
+                          `<div class="ld-pag ld-pag-der">${pagina(der, f => [{t: f.oficial}, {t: "", cls: "ld-h"}, {t: "", cls: "ld-f"}, {t: "SI"}])}</div>` +
+                          `</div>`
+                        : `<div class="ld-vacio">SIN DECOMISOS DE DROGA EN LA LISTA ACTUAL</div>`) +
+                    `</div></div>`;
+                document.body.appendChild(v);
+
+                let cerrar = () => {
+                    if(this._libroTimer) { clearInterval(this._libroTimer); this._libroTimer = null; }
+                    this._libroRefrescar = null;
+                    v.remove();
+                };
+                v.querySelector(".ld-volver").onclick = cerrar;
+
+                // ---- reloj en vivo + estado de cada renglón ----
+                let p2 = x => String(x).padStart(2, "0");
+                let hoy = () => { let n = new Date(); return { h: `${p2(n.getHours())}:${p2(n.getMinutes())}:${p2(n.getSeconds())}`, f: `${p2(n.getDate())}/${p2(n.getMonth() + 1)}/${n.getFullYear()}` }; };
+                let trs = i => v.querySelectorAll(`tr[data-i="${i}"]`);
+                let refrescar = () => {
+                    let n = hoy();
+                    filas.forEach((fl, i) => {
+                        let ent = this._entregaDe(fl.r);
+                        trs(i).forEach(tr => {
+                            tr.classList.toggle("ld-verde", !!ent);
+                            let th = tr.querySelector(".ld-h"), tf = tr.querySelector(".ld-f");
+                            if(th) { th.textContent = ent ? ent.h : n.h; th.classList.toggle("ld-vivo", !ent); }
+                            if(tf) { tf.textContent = ent ? ent.f : n.f; tf.classList.toggle("ld-vivo", !ent); }
+                        });
+                    });
+                };
+                this._libroRefrescar = refrescar;
+                refrescar();
+                this._libroTimer = setInterval(() => {
+                    if(!document.body.contains(v)) { cerrar(); return; }
+                    let n = hoy();
+                    v.querySelectorAll(".ld-h.ld-vivo").forEach(td => { td.textContent = n.h; });
+                    v.querySelectorAll(".ld-f.ld-vivo").forEach(td => { td.textContent = n.f; });
+                }, 1000);
+
+                // ---- tocar renglón = entregado / quitar entregado ----
+                v.addEventListener("click", (e) => {
+                    let tr = e.target.closest && e.target.closest("tr[data-i]");
+                    if(!tr || !tr.closest("tbody")) return;
+                    let fl = filas[+tr.dataset.i];
+                    if(!fl) return;
+                    let ya = this.estadoActivo(fl.r.listoEntregado);
+                    if(ya && !confirm("¿QUITAR LA MARCA DE ENTREGADO?")) return;
+                    this._marcarEntregado(fl.r, !ya);
+                });
+
+                // ---- zoom: pellizco, botones y ajustar a pantalla ----
+                let sc = v.querySelector(".ld-scroll"), sizer = v.querySelector(".ld-sizer"), libro = v.querySelector(".ld-libro") || v.querySelector(".ld-vacio");
+                let s = 1, natW = 1, natH = 1;
+                let aplicar = () => {
+                    libro.style.transform = `scale(${s})`;
+                    sizer.style.width = (natW * s) + "px";
+                    sizer.style.height = (natH * s) + "px";
+                };
+                let medir = () => { libro.style.transform = "none"; natW = libro.offsetWidth; natH = libro.offsetHeight; };
+                let zoomEn = (ns, cx, cy) => {
+                    ns = Math.max(0.2, Math.min(4, ns));
+                    let r = sc.getBoundingClientRect();
+                    let ux = (sc.scrollLeft + cx - r.left) / s, uy = (sc.scrollTop + cy - r.top) / s;
+                    s = ns; aplicar();
+                    sc.scrollLeft = ux * s - (cx - r.left);
+                    sc.scrollTop = uy * s - (cy - r.top);
+                };
+                let ajustar = () => {
+                    medir();
+                    s = Math.min(1.6, Math.max(0.2, (sc.clientWidth - 16) / natW));
+                    aplicar(); sc.scrollLeft = 0; sc.scrollTop = 0;
+                };
+                ajustar();
+                let centro = () => { let r = sc.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+                v.querySelector(".ld-mas").onclick = () => { let c = centro(); zoomEn(s * 1.25, c[0], c[1]); };
+                v.querySelector(".ld-menos").onclick = () => { let c = centro(); zoomEn(s / 1.25, c[0], c[1]); };
+                v.querySelector(".ld-ajustar").onclick = ajustar;
+                let d0 = 0, s0 = 1;
+                let dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+                sc.addEventListener("touchstart", (e) => { if(e.touches.length === 2) { d0 = dist(e.touches); s0 = s; } }, { passive: true });
+                sc.addEventListener("touchmove", (e) => {
+                    if(e.touches.length === 2 && d0 > 0) {
+                        e.preventDefault();
+                        zoomEn(s0 * dist(e.touches) / d0, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2);
+                    }
+                }, { passive: false });
+                sc.addEventListener("touchend", (e) => { if(e.touches.length < 2) d0 = 0; }, { passive: true });
             },
 
             // Botón ACTUALIZAR: recarga todo ignorando la caché
@@ -10567,7 +10774,7 @@ window.onload = () => {
             console.error(e);
             limpiarMiniaturas();
             msg('No se pudo escanear: ' + ((e && e.message) || e) + '. Revisa tu conexión a internet y prueba con otra foto.', true);
-            estadoBtn('', 'Scanear');
+            estadoBtn('', 'Escaner');
         }finally{
             enUso = 0; ocupado = false;
         }
@@ -10579,7 +10786,7 @@ window.onload = () => {
         poner(CAMPOS.nacimiento, '');
         limpiarMiniaturas();
         msg('');
-        estadoBtn('', 'Scanear');
+        estadoBtn('', 'Escaner');
     }
 
     function tocar(){
