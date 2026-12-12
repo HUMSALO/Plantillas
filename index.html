@@ -1948,16 +1948,13 @@ body.en-incidente .contenedor { overflow-anchor: none; }
 #libroDrogasVista .ld-ayuda { font-size: 10px; font-weight: 700; color: #64748b; padding: 4px 10px; text-align: center; }
 #libroDrogasVista .ld-scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 8px; touch-action: pan-x pan-y; }
 #libroDrogasVista .ld-sizer { position: relative; }
-#libroDrogasVista .ld-libro { display: inline-flex; align-items: stretch; transform-origin: 0 0; box-shadow: 0 4px 14px rgba(0,0,0,.25); border-radius: 6px; background: #fff; }
-#libroDrogasVista .ld-pag { background: #fff; padding: 8px; }
-#libroDrogasVista .ld-pag-izq { border-radius: 6px 0 0 6px; background: linear-gradient(to right, #fff 90%, #e2e8f0); }
-#libroDrogasVista .ld-pag-der { border-radius: 0 6px 6px 0; background: linear-gradient(to left, #fff 90%, #e2e8f0); }
-#libroDrogasVista .ld-lomo { width: 6px; background: linear-gradient(to right, #94a3b8, #cbd5e1, #94a3b8); }
+#libroDrogasVista .ld-libro { display: inline-block; transform-origin: 0 0; box-shadow: 0 4px 14px rgba(0,0,0,.25); border-radius: 6px; background: #fff; padding: 8px; }
 #libroDrogasVista .ld-tabla { border-collapse: collapse; font-size: 13px; white-space: nowrap; }
-#libroDrogasVista .ld-tabla th, #libroDrogasVista .ld-tabla td { border: 1px solid #94a3b8; padding: 7px 10px; text-align: left; height: 34px; box-sizing: border-box; }
+#libroDrogasVista .ld-tabla th, #libroDrogasVista .ld-tabla td { border: 1px solid #94a3b8; padding: 7px 10px; text-align: left; vertical-align: middle; line-height: 1.35; }
 #libroDrogasVista .ld-tabla th { background: #f1f5f9; font-weight: 800; }
 #libroDrogasVista .ld-tabla td { background: #fff; cursor: pointer; }
 #libroDrogasVista .ld-tabla tr.ld-verde td { background: #bbf7d0; }
+#libroDrogasVista .ld-tabla .ld-lomo { width: 14px; min-width: 14px; padding: 0; border-top: none; border-bottom: none; border-color: #64748b; background: linear-gradient(to right, #cbd5e1, #f8fafc 50%, #cbd5e1) !important; cursor: default; }
 #libroDrogasVista .ld-vivo { font-variant-numeric: tabular-nums; color: #1d4ed8; font-weight: 700; }
 #libroDrogasVista .ld-h { font-variant-numeric: tabular-nums; }
 #libroDrogasVista .ld-vacio { display: inline-block; padding: 30px 10px; font-weight: 700; color: #64748b; }
@@ -8770,19 +8767,27 @@ ${val("consReporAcciones")}
                     let arr;
                     try { arr = JSON.parse(txt); } catch(e) { return; }
                     if(!Array.isArray(arr)) return;
-                    arr.filter(d => !d.esArma && (d.tipo || "").toUpperCase() !== "ARMA" && !App.Utilidades.esContravEnt(d) && !App.Utilidades.esDineroEnt(d))
-                       .forEach(d => {
-                            let c = String(d.cantidad || "1").padStart(2, "0");
-                            let p = (d.presentacion || "").toUpperCase();
-                            filas.push({
-                                r: r,
-                                nombre: U(r.nombre),
-                                tipo: U(d.tipo),
-                                cantidad: p ? `${c} ${p}` : c,
-                                fechaDecomiso: U(App.Utilidades.formatearFechaDMA(r.fecha)),
-                                oficial: U(r.oficialActuante)
-                            });
-                       });
+                    let drogas = arr.filter(d => !d.esArma && (d.tipo || "").toUpperCase() !== "ARMA" && !App.Utilidades.esContravEnt(d) && !App.Utilidades.esDineroEnt(d));
+                    if(!drogas.length) return;
+                    // Tipo: cada droga distinta en su línea. Cantidad: cada presentación en su propia línea, una encima de otra.
+                    let grupos = [];
+                    drogas.forEach(d => {
+                        let t = U(d.tipo);
+                        let c = String(d.cantidad || "1").padStart(2, "0");
+                        let p = (d.presentacion || "").toUpperCase();
+                        let q = p ? `${c} ${p}` : c;
+                        let g = grupos.find(x => x.tipo === t);
+                        if(!g) { g = { tipo: t, cants: [] }; grupos.push(g); }
+                        g.cants.push(q);
+                    });
+                    filas.push({
+                        r: r,
+                        nombre: U(r.nombre),
+                        tipos: grupos.map(g => g.tipo),
+                        cants: grupos.reduce((acc, g) => acc.concat(g.cants), []),
+                        fechaDecomiso: U(App.Utilidades.formatearFechaDMA(r.fecha)),
+                        oficial: U(r.oficialActuante)
+                    });
                 });
                 return filas;
             },
@@ -8835,10 +8840,14 @@ ${val("consReporAcciones")}
                 if(viejo) viejo.remove();
                 if(this._libroTimer) { clearInterval(this._libroTimer); this._libroTimer = null; }
 
-                let pagina = (cab, celdas) =>
-                    `<table class="ld-tabla"><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>` +
-                    filas.map((f, i) => `<tr data-i="${i}">${celdas(f).map(c => `<td${c.cls ? ` class="${c.cls}"` : ""}>${esc(c.t)}</td>`).join("")}</tr>`).join("") +
-                    `</tbody></table>`;
+                // Una sola tabla con el lomo en medio: así los renglones quedan a la misma altura en las dos páginas
+                let lineas = arr => arr.map(esc).join("<br>");
+                let fila = (f, i) => `<tr data-i="${i}">` +
+                    `<td>${esc(f.nombre)}</td><td>${lineas(f.tipos)}</td><td>${lineas(f.cants)}</td><td>${esc(f.fechaDecomiso)}</td>` +
+                    `<td class="ld-lomo"></td>` +
+                    `<td>${esc(f.oficial)}</td><td class="ld-h"></td><td class="ld-f"></td><td>SI</td></tr>`;
+                let tabla = `<table class="ld-tabla"><thead><tr>${izq.map(c => `<th>${c}</th>`).join("")}<th class="ld-lomo"></th>${der.map(c => `<th>${c}</th>`).join("")}</tr></thead>` +
+                    `<tbody>${filas.map(fila).join("")}</tbody></table>`;
 
                 let v = document.createElement("div");
                 v.id = "libroDrogasVista";
@@ -8847,11 +8856,7 @@ ${val("consReporAcciones")}
                     `<button type="button" class="ld-btn ld-z ld-menos">−</button><button type="button" class="ld-btn ld-z ld-ajustar">AJUSTAR</button><button type="button" class="ld-btn ld-z ld-mas">+</button></div>` +
                     `<div class="ld-ayuda">${filas.length} FILA${filas.length === 1 ? "" : "S"} · TOCA UN RENGLÓN PARA MARCAR ENTREGADO · PELLIZCA PARA ZOOM</div>` +
                     `<div class="ld-scroll"><div class="ld-sizer">` + (filas.length
-                        ? `<div class="ld-libro">` +
-                          `<div class="ld-pag ld-pag-izq">${pagina(izq, f => [{t: f.nombre}, {t: f.tipo}, {t: f.cantidad}, {t: f.fechaDecomiso}])}</div>` +
-                          `<div class="ld-lomo"></div>` +
-                          `<div class="ld-pag ld-pag-der">${pagina(der, f => [{t: f.oficial}, {t: "", cls: "ld-h"}, {t: "", cls: "ld-f"}, {t: "SI"}])}</div>` +
-                          `</div>`
+                        ? `<div class="ld-libro">${tabla}</div>`
                         : `<div class="ld-vacio">SIN DECOMISOS DE DROGA EN LA LISTA ACTUAL</div>`) +
                     `</div></div>`;
                 document.body.appendChild(v);
