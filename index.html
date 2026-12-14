@@ -75,6 +75,48 @@
 }
 .tarjeta-config[open] summary::after { transform: rotate(180deg); }
 
+/* ===== INFORMACIÓN: listas editables, estilo tabla del LIBRO DROGAS (sin cajas, letra pequeña) ===== */
+.tarjeta-config.info-card { padding:0 4px 8px; }
+.info-nueva { width:auto; padding:7px 16px; margin:0 0 0 4px; font-size:13px; border-radius:8px; }
+.info-lista { margin-top:14px; }
+.info-cab { display:flex; gap:8px; align-items:flex-start; padding:0 2px; }
+.info-tools { display:flex; gap:6px; flex:none; }
+.info-lista .info-mas { width:32px; height:32px; margin:0; padding:0; border-radius:8px; font-size:20px; font-weight:700; line-height:1; background:var(--accent); color:#fff; box-shadow:none; }
+.info-lista .info-basura { width:32px; height:32px; margin:0; padding:0; border-radius:8px; background:#fff; border:1.5px solid #e53935; box-shadow:none; display:flex; align-items:center; justify-content:center; }
+.info-titulo { flex:1; min-width:0; min-height:32px; box-sizing:border-box; padding:6px 8px; border:1px solid var(--outline); border-radius:8px; background:#fff; font-weight:700; font-size:14px; line-height:1.3; text-transform:uppercase; white-space:pre-wrap; overflow-wrap:anywhere; -webkit-user-select:text; user-select:text; }
+.info-tabla { border-collapse:collapse; font-size:11px; width:100%; margin-top:8px; background:#fff; }
+.info-tabla th, .info-tabla td { border:1px solid #94a3b8; padding:0; text-align:left; vertical-align:middle; line-height:1.3; }
+.info-tabla th { background:#f1f5f9; font-weight:800; font-size:10px; vertical-align:middle; }
+.info-tabla td { background:#fff; }
+.info-tabla [data-ce] { display:block; padding:6px 6px; min-height:1.3em; white-space:normal; overflow-wrap:anywhere; text-transform:uppercase; -webkit-user-select:text; user-select:text; }
+.info-lista [data-ce]:empty::before { content:attr(data-ph); color:#9ca3af; font-weight:400; }
+.info-lista [data-ce]:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+.info-linea { display:flex; align-items:center; gap:4px; }
+.info-linea > [data-ce] { flex:1; min-width:0; }
+.info-linea .info-chip { flex:none; margin:0 4px 0 0; }
+.info-tabla .info-linea > [data-ce] { min-width:12ch; }
+.info-tabla .ofi-clave { text-transform:none !important; min-width:8ch; }
+.info-tabla th { white-space:nowrap; }
+.ofi-toast { position:fixed; left:50%; transform:translateX(-50%); bottom:76px; background:#1f2937; color:#fff; font-size:12px; font-weight:700; padding:8px 12px; border-radius:999px; display:none; align-items:center; gap:12px; z-index:100002; box-shadow:0 4px 14px rgba(0,0,0,.3); }
+.ofi-toast button { width:auto; margin:0; padding:3px 10px; font-size:11px; border-radius:999px; background:#fff; color:#1f2937; box-shadow:none; }
+.info-lista .info-chip { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; margin:0; padding:0; font-size:14px; font-weight:700; line-height:1; border-radius:50%; background:#fdecea; color:#c62828; border:1px solid #f5c2c0; box-shadow:none; }
+.info-lista .info-chip.info-chip-col { width:auto; height:18px; padding:0 8px; font-size:9px; border-radius:999px; }
+#moduloDatos { background:transparent !important; padding:0 !important; border-radius:0; }
+#moduloDatos .tarjeta-config { border:0; border-bottom:1px solid var(--outline); border-radius:0; background:transparent; padding:0 0 4px; }
+.info-tabla td { position:relative; }
+.info-tabla td.con-chip [data-ce] { padding-right:22px; }
+.info-lista .info-tabla td > .info-chip { position:absolute; top:1px; right:1px; width:17px; height:17px; margin:0; font-size:12px; }
+.info-lista .info-usar { width:auto; height:auto; margin:0; padding:6px 8px; background:none; box-shadow:none; color:var(--accent); font-size:14px; }
+.cat-titulo { font-size:12px; font-weight:800; }
+.info-lista .info-mas { background:#1b6ef3; }
+.info-lista .info-mas.bar-verde { background:#2e7d32; }
+.info-lista .info-mas.bar-rojo { background:#e53935; display:flex; align-items:center; justify-content:center; }
+.info-lista .info-mas:disabled { opacity:.35; }
+.info-lista .info-cab { flex-direction:column; align-items:stretch; gap:6px; }
+.info-lista .info-titulo { flex:none; width:100%; }
+.info-tabla td.sel, .info-tabla th.sel, .info-titulo.sel { background:#dbeafe; box-shadow:inset 0 0 0 2px #1b6ef3; }
+.info-vacio { text-align:center; color:var(--texto-secundario); font-size:13px; padding:12px 4px; }
+
 /* ===== FONDOS NEUTROS POR MÓDULO (sin colores llamativos) ===== */
 #moduloDrogas { background: var(--surface); border-radius: 12px; padding: 12px; }
 #moduloPlantilla { background: var(--surface); border-radius: 12px; padding: 12px; }
@@ -1031,6 +1073,9 @@ html.is-ios .lista-popup { overscroll-behavior: contain; -webkit-overflow-scroll
 /* Espacio al final para que la barra flotante no tape la última tarjeta */
 #moduloCadenaCustodia.barra-visible { padding-bottom: 140px; }
 
+#moduloPropuestas { background:transparent !important; padding:0 0 80px !important; }
+#listaPropuestas.listaGuardados { max-height:none; overflow:visible; border:0; background:transparent; }
+
 /* ===== Barra flotante de acciones ===== */
 @keyframes barraSube {
     from { transform: translate(-50%, 14px); opacity: 0; }
@@ -1960,18 +2005,18 @@ body.en-incidente .contenedor { overflow-anchor: none; }
 #libroDrogasVista .ld-vacio { display: inline-block; padding: 30px 10px; font-weight: 700; color: #64748b; }
 
 /* ===== Imputado: Escaner (azul) / Cargando (amarillo) / Limpiar (verde) + miniaturas ===== */
-#moduloDrogas .inc-scan-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 2px 8px; }
-#moduloDrogas .inc-scan { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; cursor: pointer;
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 2px 8px; }
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; cursor: pointer;
     user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; padding: 6px 2px; color: var(--accent); }
-#moduloDrogas .inc-scan.cargando { color: #e6a800; cursor: progress; }
-#moduloDrogas .inc-scan.listo { color: #0b8043; }
-#moduloDrogas .inc-scan:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-#moduloDrogas .inc-scan-mini { display: flex; gap: 8px; margin-left: auto; }
-#moduloDrogas .inc-scan-mini img { width: 56px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid var(--outline);
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan.cargando { color: #e6a800; cursor: progress; }
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan.listo { color: #0b8043; }
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan-mini { display: flex; gap: 8px; margin-left: auto; }
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan-mini img { width: 56px; height: 40px; object-fit: cover; border-radius: 6px; border: 1px solid var(--outline);
     cursor: zoom-in; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-#moduloDrogas .inc-scan-estado { flex: 1 1 100%; font-size: 12px; color: #6b7280; }
-#moduloDrogas .inc-scan-estado:empty { display: none; }
-#moduloDrogas .inc-scan-estado.error { color: var(--borrar); }
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan-estado { flex: 1 1 100%; font-size: 12px; color: #6b7280; }
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan-estado:empty { display: none; }
+:is(#moduloDrogas,#moduloPlantilla) .inc-scan-estado.error { color: var(--borrar); }
 #incScanVista { position: fixed; inset: 0; z-index: 100000; display: none; align-items: center; justify-content: center;
     background: rgba(0,0,0,.88); pointer-events: none; }
 #incScanVista.on { display: flex; }
@@ -2060,94 +2105,47 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
 </head>
 
 <body>
-<div id="marcaVersion" aria-hidden="true">V19</div>
+<div id="marcaVersion" aria-hidden="true">V20</div>
 <div class="contenedor">
 
 <!-- ================= MÓDULO DATOS ================= -->
 <div id="moduloDatos" class="oculto">
-    <h1>⚙️ DATOS</h1>
+    <h1>DATOS</h1>
     
-    <details class="tarjeta-config">
-    <summary>👮 OFICIALES</summary>
-    <input id="nuevoOficial" placeholder="NOMBRE OFICIAL" oninput="this.value=this.value.toUpperCase()">
-    <input id="cedulaOficial" placeholder="CÉDULA" oninput="this.value=this.value.toUpperCase()">
-    <input id="claveOficial" placeholder="CONTRASEÑA:">
-    <select id="listaOficiales" onchange="App.Modulos.Datos.seleccionarOficial()"></select>
-    <button id="btnAgregarOficial" onclick="App.Modulos.Datos.guardarOficial()">GUARDAR OFICIAL</button>
-    <button id="btnModificarOficial" class="modificar oculto" onclick="App.Modulos.Datos.modificarOficial()">MODIFICAR OFICIAL SELECCIONADO</button>
-    <button class="borrar" onclick="App.Modulos.Datos.borrarOficial()">BORRAR OFICIAL SELECCIONADO</button>
-    <button id="btnRevertirOficial" class="btn-revertir" onclick="App.Modulos.Datos.revertirCambio('oficiales')">REVERTIR ESTO</button>
+    <details class="tarjeta-config info-card">
+    <summary>INFORMACIÓN</summary>
+        <div id="infoListas"></div>
     </details>
 
-    <details class="tarjeta-config">
-    <summary>🌿 DROGAS Y PRESENTACIONES</summary>
-    <h3>DROGAS</h3>
-    <input id="nuevaDroga" placeholder="TIPO DROGA" oninput="this.value=this.value.toUpperCase()">
-    <select id="listaDrogas" onchange="App.Modulos.Datos.seleccionarDroga()"></select>
-    <button id="btnAgregarDroga" onclick="App.Modulos.Datos.guardarDroga()">GUARDAR DROGA</button>
-    <button id="btnModificarDroga" class="modificar oculto" onclick="App.Modulos.Datos.modificarDroga()">MODIFICAR DROGA SELECCIONADA</button>
-    <button class="borrar" onclick="App.Modulos.Datos.borrarDroga()">BORRAR DROGA SELECCIONADA</button>
-    <button id="btnRevertirDroga" class="btn-revertir" onclick="App.Modulos.Datos.revertirCambio('drogas')">REVERTIR ESTO</button>
-
-    <h3>📦 PRESENTACIONES</h3>
-    <select id="listaDrogasPresentacion" onchange="App.Modulos.Datos.cambiarDrogaPresentacion()"></select>
-    <select id="listaPresentaciones" onchange="App.Modulos.Datos.seleccionarPresentacion()"></select>
-    <input id="nuevaPresentacion" placeholder="PRESENTACIÓN" oninput="this.value=this.value.toUpperCase()">
-    <button id="btnAgregarPresentacion" onclick="App.Modulos.Datos.guardarPresentacion()">GUARDAR PRESENTACIÓN</button>
-    <button id="btnModificarPresentacion" class="modificar oculto" onclick="App.Modulos.Datos.modificarPresentacion()">MODIFICAR PRESENTACIÓN SELECCIONADA</button>
-    <button class="borrar" onclick="App.Modulos.Datos.borrarPresentacion()">BORRAR PRESENTACIÓN SELECCIONADA</button>
-    <button id="btnRevertirPresentacion" class="btn-revertir" onclick="App.Modulos.Datos.revertirCambio('presentaciones')">REVERTIR ESTO</button>
+    <details class="tarjeta-config info-card">
+    <summary>OFICIALES</summary>
+    <div class="info-lista" style="margin-top:4px;">
+        <div class="info-cab"><div class="info-tools"><button type="button" class="info-mas" aria-label="Agregar oficial" onclick="App.Modulos.Datos.agregarOficial()">+</button><button type="button" class="info-mas bar-verde" data-bar="edit" aria-label="Editar" disabled>✎</button><button type="button" class="info-mas bar-rojo" data-bar="del" aria-label="Borrar" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div></div>
+        <div id="oficialesLista"></div>
+    </div>
     </details>
 
-    <details class="tarjeta-config">
-    <summary>📄 PLANTILLAS Y DELITOS</summary>
-    <h3>⚖️ TIPO DE PLANTILLA</h3>
-    <input id="nuevoTipoPlantilla" placeholder="TIPO PLANTILLA" oninput="this.value=this.value.toUpperCase()">
-    <select id="listaTiposPlantilla" onchange="App.Modulos.Datos.seleccionarTipoPlantilla()"></select>
-    <button id="btnAgregarTipoPlantilla" onclick="App.Modulos.Datos.guardarTipoPlantilla()">GUARDAR TIPO</button>
-    <button id="btnModificarTipoPlantilla" class="modificar oculto" onclick="App.Modulos.Datos.modificarTipoPlantilla()">MODIFICAR TIPO SELECCIONADO</button>
-    <button class="borrar" onclick="App.Modulos.Datos.borrarTipoPlantilla()">BORRAR TIPO SELECCIONADO</button>
-    <button id="btnRevertirTipoPlantilla" class="btn-revertir" onclick="App.Modulos.Datos.revertirCambio('tiposPlantilla')">REVERTIR ESTO</button>
-
-    <h3>⚖️ TIPO DE DELITO</h3>
-    <select id="listaTiposPlantillaDelito" onchange="App.Modulos.Datos.cambiarTipoPlantillaDelito()"></select>
-    <select id="listaDelitos" onchange="App.Modulos.Datos.seleccionarDelito()"></select>
-    <input id="nuevoDelito" placeholder="TIPO DELITO" oninput="this.value=this.value.toUpperCase()">
-    <button id="btnAgregarDelito" onclick="App.Modulos.Datos.guardarDelito()">GUARDAR DELITO</button>
-    <button id="btnModificarDelito" class="modificar oculto" onclick="App.Modulos.Datos.modificarDelito()">MODIFICAR DELITO SELECCIONADO</button>
-    <button class="borrar" onclick="App.Modulos.Datos.borrarDelito()">BORRAR DELITO SELECCIONADA</button>
-    <button id="btnRevertirDelito" class="btn-revertir" onclick="App.Modulos.Datos.revertirCambio('delitosPlantilla')">REVERTIR ESTO</button>
+    <details class="tarjeta-config info-card">
+    <summary>DROGAS Y PRESENTACIONES</summary>
+    <div id="cat_drogas" class="cat-caja"></div>
+    <div id="cat_presentaciones" class="cat-caja"></div>
     </details>
 
-    <details class="tarjeta-config">
-    <summary>🚓 UNIDADES Y GRUPOS</summary>
-    <h3>🚔 UNIDADES</h3>
-    <input id="nuevaUnidad" placeholder="UNIDAD" oninput="this.value=this.value.toUpperCase()">
-    <select id="listaUnidades" onchange="App.Modulos.Datos.seleccionarUnidad()"></select>
-    <button id="btnAgregarUnidad" onclick="App.Modulos.Datos.guardarUnidad()">GUARDAR UNIDAD</button>
-    <button id="btnModificarUnidad" class="modificar oculto" onclick="App.Modulos.Datos.modificarUnidad()">MODIFICAR UNIDAD SELECCIONADA</button>
-    <button class="borrar" onclick="App.Modulos.Datos.borrarUnidad()">BORRAR UNIDAD SELECCIONADA</button>
-    <button id="btnRevertirUnidad" class="btn-revertir" onclick="App.Modulos.Datos.revertirCambio('unidades')">REVERTIR ESTO</button>
-
-    <h3>👥 GRUPO</h3>
-    <input id="nuevoGrupo" placeholder="GRUPO" oninput="this.value=this.value.toUpperCase()">
-    <select id="listaGrupo" onchange="App.Modulos.Datos.seleccionarGrupo()"></select>
-    <button id="btnAgregarGrupo" onclick="App.Modulos.Datos.guardarGrupo()">GUARDAR GRUPO</button>
-    <button id="btnModificarGrupo" class="modificar oculto" onclick="App.Modulos.Datos.modificarGrupo()">MODIFICAR GRUPO SELECCIONADO</button>
-    <button class="borrar" onclick="App.Modulos.Datos.borrarGrupo()">BORRAR GRUPO SELECCIONADO</button>
-    <button id="btnRevertirGrupo" class="btn-revertir" onclick="App.Modulos.Datos.revertirCambio('grupos')">REVERTIR ESTO</button>
+    <details class="tarjeta-config info-card">
+    <summary>PLANTILLAS Y DELITOS</summary>
+    <div id="cat_tiposPlantilla" class="cat-caja"></div>
+    <div id="cat_delitosPlantilla" class="cat-caja"></div>
     </details>
 
-    <details class="tarjeta-config">
-    <summary>🔗 MICROSOFT FORMS</summary>
-    <input id="linkForms" placeholder="PEGAR LINK FORMS OFFICE">
-    <select id="linkFormsSelect" onchange="App.Modulos.Datos.seleccionarForms()">
-        <option>SELECCIONAR</option>
-    </select>
-    <button id="btnAgregarForms" class="forms" onclick="App.Modulos.Datos.guardarForms()">GUARDAR LINK</button>
-    <button id="btnModificarForms" class="modificar oculto" onclick="App.Modulos.Datos.modificarForms()">MODIFICAR LINK SELECCIONADO</button>
-    <button class="borrar" onclick="App.Modulos.Datos.borrarForms()">BORRAR LINK SELECCIONADO</button>
-    <button id="btnRevertirForms" class="btn-revertir" onclick="App.Modulos.Datos.revertirCambio('formsList')">REVERTIR ESTO</button>
+    <details class="tarjeta-config info-card">
+    <summary>UNIDADES Y GRUPOS</summary>
+    <div id="cat_unidades" class="cat-caja"></div>
+    <div id="cat_grupos" class="cat-caja"></div>
+    </details>
+
+    <details class="tarjeta-config info-card">
+    <summary>MICROSOFT FORMS</summary>
+    <div id="cat_formsList" class="cat-caja"></div>
     </details>
 </div>
 
@@ -2379,6 +2377,12 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
         <!-- ── PERSONA DETENIDA ── -->
         <div style="font-weight:800; font-size:12px; color:var(--accent); margin-top:12px; margin-bottom:2px; letter-spacing:.5px;">👤 PERSONA DETENIDA</div>
 
+        <div class="inc-scan-wrap">
+        <span id="cpScanBtn" class="inc-scan" role="button" tabindex="0">Escaner</span>
+        <span id="cpScanMini" class="inc-scan-mini"></span>
+        <span id="cpScanEstado" class="inc-scan-estado"></span>
+    </div>
+    <input type="file" id="cpScanFile" accept="image/*" multiple style="display:none">
         <label style="font-size:12px; color:var(--texto-secundario); margin-top:6px;">NOMBRE</label>
         <div class="grupo-lugar">
             <input id="cpNombre" placeholder="NOMBRE" oninput="this.value=this.value.toUpperCase()">
@@ -2514,6 +2518,12 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
         <section class="inc-card cerrada" data-sec="imputado" style="--c:#1b6ef3">
         <h2 class="inc-titulo" role="button" tabindex="0" aria-expanded="false"><span class="inc-nombre">Imputado</span><span class="inc-resumen"></span><i class="inc-chev"></i></h2>
         <div class="inc-cuerpo">
+        <div class="inc-scan-wrap">
+        <span id="apScanBtn" class="inc-scan" role="button" tabindex="0">Escaner</span>
+        <span id="apScanMini" class="inc-scan-mini"></span>
+        <span id="apScanEstado" class="inc-scan-estado"></span>
+    </div>
+    <input type="file" id="apScanFile" accept="image/*" multiple style="display:none">
         <div class="grupo-lugar">
             <input id="nombrePlantilla" placeholder="NOMBRE IMPUTADO" oninput="this.value=this.value.toUpperCase()">
         </div>
@@ -2657,9 +2667,9 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
 <div id="moduloTrabajoMenu" class="oculto">
     <h1>📊 TRABAJO DIARIO</h1>
     <div style="text-align: center;">
-        <button class="trabajo" onclick="App.Modulos.Trabajo.abrirCustodia()" style="width: 90%; margin-bottom: 15px;">CADENA DE CUSTODIA</button>
+        <button class="trabajo" onclick="App.Modulos.Trabajo.abrirCustodia()" style="width: 90%; margin-bottom: 15px; padding-top: 28px; padding-bottom: 28px; font-size: 18px;">CADENA DE CUSTODIA</button>
+        <button class="cortes" onclick="App.Modulos.Cortes.abrirMenu()" style="width: 90%; margin-bottom: 15px; padding-top: 19px; padding-bottom: 19px;">CORTES</button>
         <button class="celeste" onclick="App.Modulos.Propuestas.abrir()" style="width: 90%; margin-bottom: 15px;">PROPUESTAS</button>
-        <button class="cortes" onclick="App.Modulos.Cortes.abrirMenu()" style="width: 90%; margin-bottom: 15px;">CORTES</button>
         <button class="forms" onclick="window.open('https://humsalo.github.io/Rese-a-Catedral/', '_blank')" style="width: 90%;">RESEÑAS</button>
     </div>
 </div>
@@ -2854,15 +2864,14 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
     <h1>📄 PROPUESTAS</h1>
 
     <select id="propuestasActuante" onchange="App.Modulos.Propuestas.cambiarActuante()"></select>
+    <button type="button" class="datos" onclick="App.Modulos.Propuestas.copiar()">COPIAR</button>
     <div id="propuestasEstado" class="estado-carga"></div>
+    <div id="listaPropuestas" class="listaGuardados"></div>
 
-<div id="listaPropuestas" class="listaGuardados listaCustodiaAlta"></div>
-  
-<div class="botones">
-        <button class="whatsapp" style="color:white;" onclick="App.Modulos.Propuestas.exportarWhatsApp()">EXPORTAR WHATSAPP</button>
-        <button class="forms" style="color:white;" onclick="App.Modulos.Propuestas.llenar()">LLENAR</button>
+    <div id="barraPropuestas" class="barra-accion-custodia" style="display:none;">
+        <button type="button" class="amarillo" style="flex:1" onclick="App.Modulos.Propuestas.cargar()">EDITAR</button>
+        <button type="button" class="celeste" style="flex:1" onclick="App.Modulos.Propuestas.link()">LINK</button>
     </div>
-
 </div>
 
 <!-- ================= CORTES: MENÚ ================= -->
@@ -3323,7 +3332,7 @@ html.is-ios .lista.lista-sheet > div:last-child { border-bottom: none; }
     <button id="navBtnIncidente" class="nav-incidente" onclick="App.UI.irModulo('incidente')"><span class="navIcono">📋</span>INCIDENTE</button>
     <button id="navBtnAprehension" class="nav-aprehension" onclick="App.UI.irModulo('aprehension')"><span class="navIcono">👮</span>APREHENSIÓN</button>
     <button id="navBtnReportes" class="nav-reportes" onclick="App.UI.irModulo('reportes')"><span class="navIcono">📊</span>REPORTES</button>
-    <button id="navBtnConfig" class="nav-config" onclick="App.UI.irModulo('config')"><span class="navIcono">⚙️</span>CONFIG.</button>
+    <button id="navBtnConfig" class="nav-config" onclick="App.UI.irModulo('config')"><span class="navIcono">⚙️</span>DATOS</button>
 </div>
 
 <!-- ================= SCRIPT OPTIMIZADO ===== -->
@@ -3598,6 +3607,7 @@ const App = {
         unidades: [],
         grupos: [],
         formsList: [],
+        informacion: [],
         juzgados: ["PRIMER CIRCUITO JUDICIAL DE SAN JOSÉ", "SEGUNDO CIRCUITO JUDICIAL DE SAN JOSÉ"],
         nacionalidadesBase: ["COSTARRICENSE", "NICARAGÜENSE", "VENEZOLANO", "COLOMBIANO"],
         barriosBase: ["PANTERITOS", "LOMAS DE OCLORO", "SOLO BUENO", "PARQUE GARANTÍAS SOCIALES", "PLAZA VIQUEZ", "NACIONES UNIDAS", "BARRIO LA CRUZ", "SAN CAYETANO", "BARRIO LUJAN", "BARRIO GÜELL"],
@@ -3657,6 +3667,7 @@ const App = {
             this.asistentes = JSON.parse(localStorage.getItem("asistentes")) || [];
             this.grupos = JSON.parse(localStorage.getItem("grupos")) || [];
             this.formsList = JSON.parse(localStorage.getItem("formsList")) || [];
+            this.informacion = JSON.parse(localStorage.getItem("informacion")) || [];
             
             let defaultDrogas = ["MARIHUANA", "COCAINA", "CRACK", "WAX", "TUSI", "EXTASIS", "METANFETAMINA"];
             defaultDrogas.forEach(d => {
@@ -3722,6 +3733,7 @@ const App = {
             localStorage.setItem("grupos", JSON.stringify(this.grupos));
             localStorage.setItem("formsList", JSON.stringify(this.formsList));
             localStorage.setItem("asistentes", JSON.stringify(this.asistentes));
+            localStorage.setItem("informacion", JSON.stringify(this.informacion));
             if(!this._cargando) App.Sync.sincronizarDatos();
         }
     },
@@ -3864,7 +3876,8 @@ const App = {
                 unidades: App.Data.unidades,
                 grupos: App.Data.grupos,
                 formsList: App.Data.formsList,
-                asistentes: App.Data.asistentes
+                asistentes: App.Data.asistentes,
+                informacion: App.Data.informacion
             };
             for(let tipo in listas) {
                 this.post("guardarDato", { tipo, clave: "ALL", valor: listas[tipo] });
@@ -3875,7 +3888,7 @@ const App = {
         async cargarDatosRemotos() {
             let res = await this.get({ accion: "consultarDatos" });
             if(!res || !res.ok || !res.datos) return false;
-            let listas = ["oficiales", "drogas", "presentaciones", "tiposPlantilla", "delitosPlantilla", "unidades", "grupos", "formsList", "asistentes"];
+            let listas = ["oficiales", "drogas", "presentaciones", "tiposPlantilla", "delitosPlantilla", "unidades", "grupos", "formsList", "asistentes", "informacion"];
             let huboCambios = false;
             listas.forEach(tipo => {
                 let filas = res.datos[tipo];
@@ -3894,6 +3907,7 @@ const App = {
                 localStorage.setItem("grupos", JSON.stringify(App.Data.grupos));
                 localStorage.setItem("formsList", JSON.stringify(App.Data.formsList));
                 localStorage.setItem("asistentes", JSON.stringify(App.Data.asistentes));
+                localStorage.setItem("informacion", JSON.stringify(App.Data.informacion || []));
                 App.UI.actualizarListas();
                 if(App.Modulos.Datos.refrescarSelectsDatos) App.Modulos.Datos.refrescarSelectsDatos();
             }
@@ -4857,11 +4871,571 @@ const App = {
     Modulos: {
         Datos: {
             refrescarSelectsDatos() {
-                App.UI.llenarSelect("listaDrogasPresentacion", App.Data.drogas);
-                App.UI.llenarSelect("listaTiposPlantillaDelito", App.Data.tiposPlantilla);
-                this.cambiarDrogaPresentacion();
-                this.cambiarTipoPlantillaDelito();
+                this._iniciarSeleccion();
+                this.renderCatalogos();
+                this.renderInformacion();
+                this.renderOficiales();
             },
+
+            // ===== CATÁLOGOS: tablas editables que se guardan al salir de la celda =====
+            _cat: {
+                drogas: { t:"DROGA", hijo:"presentaciones" },
+                presentaciones: { t:"PRESENTACIÓN", padre:"drogas" },
+                tiposPlantilla: { t:"TIPO DE PLANTILLA", hijo:"delitosPlantilla" },
+                delitosPlantilla: { t:"DELITO", padre:"tiposPlantilla" },
+                unidades: { t:"UNIDAD" }, grupos: { t:"GRUPO" }, formsList: { t:"LINK FORMS" }
+            },
+            _catArr(k, g) {
+                let D = App.Data, c = this._cat[k];
+                if(!c.padre) return D[k] || (D[k] = []);
+                let n = D[c.padre][g];
+                return D[k][n] || (D[k][n] = []);
+            },
+            _catTxt(x) { return typeof x === "object" ? (x.link || x.nombre || "") : x; },
+            renderCatalogos() { Object.keys(this._cat).forEach(k => this.renderCatalogo(k)); },
+            renderCatalogo(k) {
+                let cont = document.getElementById("cat_" + k);
+                if(!cont) return;
+                if(!cont._listo) this._catEventos(cont, k);
+                cont.innerHTML = "";
+                let c = this._cat[k];
+                let grupos = c.padre ? App.Data[c.padre].map((n, g) => [n, g]).filter(x => x[0] !== "HALLAZGO") : [["", 0]];
+                grupos.forEach(([nombre, g]) => {
+                    let card = document.createElement("div");
+                    card.className = "info-lista";
+                    card.innerHTML = '<div class="info-cab"><div class="info-tools"><button type="button" class="info-mas" data-mas="' + g + '" aria-label="Agregar">+</button><button type="button" class="info-mas bar-verde" data-bar="edit" aria-label="Editar" disabled>✎</button><button type="button" class="info-mas bar-rojo" data-bar="del" aria-label="Borrar" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></div><div class="cat-titulo"></div></div><table class="info-tabla"><thead><tr><th style="padding:6px"></th></tr></thead><tbody></tbody></table>';
+                    card.querySelector("th").textContent = c.t;
+                    let tit = card.querySelector(".cat-titulo");
+                    tit.textContent = nombre; tit.dataset.g = g;
+                    let tb = card.querySelector("tbody");
+                    this._catArr(k, g).forEach((x, i) => {
+                        let txt = this._catTxt(x);
+                        if(txt !== "HALLAZGO") tb.appendChild(this._catFila(k, g, i, txt));
+                    });
+                    if(k === "formsList") card.querySelector("thead tr").insertAdjacentHTML("afterbegin", "<th>USAR</th>");
+                    cont.appendChild(card);
+                });
+            },
+            _catFila(k, g, i, txt) {
+                let tr = document.createElement("tr"), td = document.createElement("td"), d = document.createElement("div");
+                let fijo = k === "presentaciones" && txt === "GRAMOS";
+                d.className = "info-cel"; d.textContent = txt;
+                d.dataset.g = g; d.dataset.i = i;
+                if(!fijo) { d.contentEditable = "false"; d.setAttribute("data-ce", "1"); d.spellcheck = false; }
+                if(k === "formsList") d.style.textTransform = "none";
+                td.appendChild(d);
+                tr.appendChild(td);
+                if(k === "formsList") {
+                    let u = document.createElement("td");
+                    u.style.width = "30px";
+                    u.innerHTML = '<button type="button" class="info-usar" data-usar="1" aria-label="Usar este link">' + (localStorage.getItem("formsActivo") === txt && txt ? "●" : "○") + '</button>';
+                    tr.insertBefore(u, td);
+                }
+                return tr;
+            },
+            _iniciarSeleccion() {
+                let m = document.getElementById("moduloDatos");
+                if(!m || m._sel) return;
+                m._sel = true;
+                m.addEventListener("focusout", (e) => {
+                    if(e.target.hasAttribute("data-ce")) e.target.contentEditable = "false";
+                });
+                m.addEventListener("click", (e) => {
+                    let b = e.target.closest("button[data-bar]");
+                    if(b) {
+                        let sel = b.closest(".info-lista").querySelector(".sel");
+                        if(!sel) return;
+                        let d = sel.matches("[data-ce]") ? sel : sel.querySelector("[data-ce]");
+                        if(b.dataset.bar === "edit") this._enfocarFinal(d);
+                        else this._borrarDato(d);
+                        return;
+                    }
+                    let c = e.target.closest(".info-tabla td, .info-tabla th, .info-titulo");
+                    if(!c || !(c.matches("[data-ce]") || c.querySelector("[data-ce]"))) return;
+                    m.querySelectorAll(".sel").forEach(x => x.classList.remove("sel"));
+                    m.querySelectorAll("button[data-bar]").forEach(x => x.disabled = true);
+                    c.classList.add("sel");
+                    c.closest(".info-lista").querySelectorAll("button[data-bar]").forEach(x => x.disabled = false);
+                });
+            },
+            _borrarDato(d) {
+                let x = d.dataset;
+                if(d.closest("#infoListas")) {
+                    if(x.tipo === "titulo") this.borrarListaInfo(+x.li);
+                    else if(x.tipo === "enc") this.quitarColumnaInfo(+x.li, +x.ci);
+                    else if(confirm("¿QUITAR ESTA FILA?")) this.quitarFilaInfo(+x.li, +x.fi);
+                } else if(d.closest("#oficialesLista")) {
+                    if(confirm("¿QUITAR ESTE OFICIAL?")) this.quitarOficial(+x.i);
+                } else {
+                    let k = d.closest(".cat-caja").id.slice(4), c = this._cat[k];
+                    let g = +x.g, i = +x.i;
+                    if(i < 0) { d.closest("tr").remove(); return; }
+                    let arr = this._catArr(k, g), val = this._catTxt(arr[i]);
+                    if(!confirm("¿QUITAR «" + val + "»?")) return;
+                    arr.splice(i, 1);
+                    if(c.hijo) delete App.Data[c.hijo][val];
+                    this._catGuardar();
+                    this.renderCatalogo(k);
+                    if(c.hijo) this.renderCatalogo(c.hijo);
+                }
+            },
+            _catGuardar() { App.Data.guardar(); App.UI.actualizarListas(); },
+            _catEventos(cont, k) {
+                cont._listo = true;
+                let c = this._cat[k];
+                cont.addEventListener("click", (e) => {
+                    let b = e.target.closest("button");
+                    if(!b) return;
+                    if(b.dataset.mas !== undefined) {
+                        let tb = b.closest(".info-lista").querySelector("tbody");
+                        if(b.dataset.mas === undefined) return;
+                        let tr = this._catFila(k, +b.dataset.mas, -1, "");
+                        tb.appendChild(tr);
+                        this._enfocarFinal(tr.querySelector("[data-ce]"));
+                        return;
+                    }
+                    if(!b.dataset.usar) return;
+                    localStorage.setItem("formsActivo", b.closest("tr").querySelector(".info-cel").textContent);
+                    this.renderCatalogo(k);
+                });
+                cont.addEventListener("keydown", (e) => {
+                    if(e.key === "Enter") { e.preventDefault(); e.target.blur(); }
+                });
+                cont.addEventListener("paste", (e) => {
+                    e.preventDefault();
+                    document.execCommand("insertText", false, (e.clipboardData.getData("text") || "").replace(/\s*[\r\n]+\s*/g, " "));
+                });
+                cont.addEventListener("focusout", (e) => {
+                    let d = e.target.closest("[data-ce]");
+                    if(!d || !d.isConnected) return;
+                    let g = +d.dataset.g, i = +d.dataset.i, arr = this._catArr(k, g);
+                    let v = d.textContent.replace(/\u00a0/g, " ").trim();
+                    if(k !== "formsList") v = v.toUpperCase();
+                    let viejo = i < 0 ? "" : this._catTxt(arr[i]);
+                    if(!v || v === viejo || v === "HALLAZGO" || arr.some(x => this._catTxt(x) === v)) {
+                        if(i < 0) d.closest("tr").remove(); else d.textContent = viejo;
+                        return;
+                    }
+                    let item = k === "formsList" ? { nombre: v, link: v } : v;
+                    if(i < 0) {
+                        // GRAMOS siempre queda al final
+                        let pos = k === "presentaciones" ? arr.indexOf("GRAMOS") : -1;
+                        if(pos < 0) pos = arr.length;
+                        arr.splice(pos, 0, item);
+                        d.dataset.i = pos;
+                    } else arr[i] = item;
+                    d.textContent = v;
+                    if(c.hijo) {
+                        let H = App.Data[c.hijo];
+                        if(viejo) { H[v] = H[viejo] || []; delete H[viejo]; }
+                        else H[v] = H[v] || [];
+                        if(k === "drogas" && !H[v].includes("GRAMOS")) H[v].push("GRAMOS");
+                    }
+                    if(k === "formsList" && localStorage.getItem("formsActivo") === viejo) localStorage.setItem("formsActivo", v);
+                    this._catGuardar();
+                    if(c.hijo) this.renderCatalogo(c.hijo);
+                });
+            },
+
+            // ===== INFORMACIÓN: listas editables tipo Excel (título + columnas + filas) =====
+            // Cada lista: { id, titulo, columnas: ["NOMBRE","NÚMERO"], filas: [["..",".."]] }
+            // Se guardan en localStorage y en el sheet (tipo "informacion").
+            _infoTimer: null,
+            _infoListo: false,
+
+            // Pasa listas del formato anterior ({nombre, numero}) al formato con columnas
+            normalizarInformacion() {
+                if(!Array.isArray(App.Data.informacion)) App.Data.informacion = [];
+                App.Data.informacion.forEach(l => {
+                    if(!Array.isArray(l.columnas) || !l.columnas.length) l.columnas = ["NOMBRE", "NÚMERO"];
+                    l.filas = (Array.isArray(l.filas) ? l.filas : []).map(f => Array.isArray(f) ? f : [f.nombre || "", f.numero || ""]);
+                    l.filas.forEach(f => { while(f.length < l.columnas.length) f.push(""); });
+                    if(typeof l.titulo !== "string") l.titulo = "";
+                });
+            },
+
+            guardarInformacion() {
+                clearTimeout(this._infoTimer);
+                this._infoTimer = null;
+                localStorage.setItem("informacion", JSON.stringify(App.Data.informacion));
+                App.Sync.post("guardarDato", { tipo: "informacion", clave: "ALL", valor: App.Data.informacion });
+            },
+            guardarInformacionDiferido() {
+                clearTimeout(this._infoTimer);
+                this._infoTimer = setTimeout(() => this.guardarInformacion(), 700);
+            },
+
+            _enfocarFinal(el) {
+                if(!el) return;
+                el.contentEditable = "true";
+                el.focus();
+                try {
+                    let r = document.createRange();
+                    r.selectNodeContents(el); r.collapse(false);
+                    let sel = window.getSelection();
+                    sel.removeAllRanges(); sel.addRange(r);
+                } catch(e) {}
+            },
+
+            nuevaListaInfo() {
+                this.normalizarInformacion();
+                App.Data.informacion.push({
+                    id: "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                    titulo: "",
+                    columnas: ["NOMBRE", "NÚMERO"],
+                    filas: [["", ""]]
+                });
+                this.guardarInformacion();
+                this.renderInformacion();
+                let t = document.querySelectorAll("#infoListas .info-titulo");
+                if(t.length) this._enfocarFinal(t[t.length - 1]);
+            },
+
+            renderInformacion() {
+                let cont = document.getElementById("infoListas");
+                if(!cont) return;
+                this.normalizarInformacion();
+                if(!this._infoListo) {
+                    this._infoListo = true;
+                    cont.addEventListener("input", (e) => {
+                        let el = e.target.closest("[data-ce]");
+                        if(!el) return;
+                        if(el.textContent === "" && el.innerHTML !== "") el.innerHTML = "";
+                        let txt = (el.textContent || "").replace(/\u00a0/g, " ").replace(/[\r\n]+/g, " ").toUpperCase();
+                        let lista = App.Data.informacion[+el.dataset.li];
+                        if(!lista) return;
+                        let tipo = el.dataset.tipo, ci = +el.dataset.ci, fi = +el.dataset.fi;
+                        if(tipo === "titulo") lista.titulo = txt;
+                        else if(tipo === "enc") lista.columnas[ci] = txt;
+                        else if(lista.filas[fi]) lista.filas[fi][ci] = txt;
+                        this.guardarInformacionDiferido();
+                    });
+                    cont.addEventListener("paste", (e) => {
+                        let el = e.target.closest("[data-ce]");
+                        if(!el) return;
+                        e.preventDefault();
+                        let t = ((e.clipboardData || window.clipboardData).getData("text") || "").replace(/\s*[\r\n]+\s*/g, " ");
+                        document.execCommand("insertText", false, t);
+                    });
+                    cont.addEventListener("focusout", () => { if(this._infoTimer) this.guardarInformacion(); });
+                    cont.addEventListener("keydown", (e) => {
+                        let el = e.target.closest ? e.target.closest("[data-ce]") : null;
+                        if(!el || e.key !== "Enter") return;
+                        e.preventDefault();
+                        let li = +el.dataset.li;
+                        let card = el.closest(".info-lista");
+                        let orden = Array.from(card.querySelectorAll('.info-titulo, td .info-cel'));
+                        let sig;
+                        if(el.dataset.tipo === "enc") sig = orden[1];
+                        else {
+                            let pos = orden.indexOf(el);
+                            sig = orden[pos + 1];
+                        }
+                        if(sig) this._enfocarFinal(sig);
+                        else this.agregarFilaInfo(li);
+                    });
+                    cont.addEventListener("click", (e) => {
+                        let b = e.target.closest("button[data-accion]");
+                        if(!b) return;
+                        let li = +b.dataset.li, a = b.dataset.accion;
+                        if(a === "nueva") this.nuevaListaInfo();
+                        else if(a === "fila") this.agregarFilaInfo(li);
+                        else if(a === "columna") this.agregarColumnaInfo(li);
+                        else if(a === "quitarFila") this.quitarFilaInfo(li, +b.dataset.fi);
+                        else if(a === "quitarColumna") this.quitarColumnaInfo(li, +b.dataset.ci);
+                        else if(a === "borrarLista") this.borrarListaInfo(li);
+                    });
+                }
+                cont.innerHTML = "";
+                let listas = App.Data.informacion;
+                if(!listas.length) {
+                    let v = document.createElement("div");
+                    v.className = "info-vacio";
+                    v.textContent = "SIN LISTAS. TOCA + PARA CREAR UNA.";
+                    cont.innerHTML = '<div class="info-lista"><button type="button" class="info-mas" data-accion="nueva" aria-label="Nueva lista">+</button></div>';
+                    cont.appendChild(v);
+                    return;
+                }
+                const hacerEditable = (el, tipo, li, fi, ci, ph, txt) => {
+                    el.contentEditable = "false";
+                    el.setAttribute("data-ce", "1");
+                    el.setAttribute("autocapitalize", "characters");
+                    el.setAttribute("autocorrect", "off");
+                    el.spellcheck = false;
+                    el.dataset.tipo = tipo; el.dataset.li = li; el.dataset.ph = ph;
+                    if(fi !== null) el.dataset.fi = fi;
+                    if(ci !== null) el.dataset.ci = ci;
+                    el.textContent = txt || "";
+                };
+                const boton = (cls, accion, li, texto, titulo) => {
+                    let b = document.createElement("button");
+                    b.type = "button"; b.className = cls;
+                    b.dataset.accion = accion; b.dataset.li = li;
+                    if(texto) b.textContent = texto;
+                    if(titulo) { b.title = titulo; b.setAttribute("aria-label", titulo); }
+                    return b;
+                };
+                listas.forEach((lista, li) => {
+                    let card = document.createElement("div");
+                    card.className = "info-lista";
+
+                    // Esquina superior izquierda: + fila, + columna, basurero | título
+                    let cab = document.createElement("div");
+                    cab.className = "info-cab";
+                    let tools = document.createElement("div");
+                    tools.className = "info-tools";
+                    if(li === 0) tools.appendChild(boton("info-mas", "nueva", li, "+", "Nueva lista"));
+                    tools.appendChild(boton("info-mas bar-verde", "columna", li, "↔", "Agregar columna"));
+                    tools.appendChild(boton("info-mas bar-verde", "fila", li, "↕", "Agregar fila"));
+                    tools.insertAdjacentHTML("beforeend", '<button type="button" class="info-mas bar-verde" data-bar="edit" aria-label="Editar" disabled>✎</button><button type="button" class="info-mas bar-rojo" data-bar="del" aria-label="Borrar" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button>');
+                    cab.appendChild(tools);
+                    let tit = document.createElement("div");
+                    tit.className = "info-titulo";
+                    hacerEditable(tit, "titulo", li, null, null, "TÍTULO DE LA LISTA", lista.titulo);
+                    cab.appendChild(tit);
+                    card.appendChild(cab);
+
+                    let scroll = document.createElement("div");
+                    scroll.className = "info-scroll";
+                    let tabla = document.createElement("table");
+                    tabla.className = "info-tabla";
+                    let thead = document.createElement("thead");
+                    let trh = document.createElement("tr");
+                    lista.columnas.forEach((col, ci) => {
+                        let th = document.createElement("th");
+                        let sp = document.createElement("div");
+                        hacerEditable(sp, "enc", li, null, ci, "COLUMNA", col);
+                        th.appendChild(sp);
+                        trh.appendChild(th);
+                    });
+                    thead.appendChild(trh);
+                    tabla.appendChild(thead);
+
+                    let tbody = document.createElement("tbody");
+                    lista.filas.forEach((fila, fi) => {
+                        let tr = document.createElement("tr");
+                        // El chip de quitar fila va arriba del número (2.ª columna)
+                        let colChip = lista.columnas.length - 1;
+                        lista.columnas.forEach((col, ci) => {
+                            let td = document.createElement("td");
+                            let cel = document.createElement("div");
+                            cel.className = "info-cel";
+                            hacerEditable(cel, "cel", li, fi, ci, "", fila[ci]);
+                            td.appendChild(cel);
+                            tr.appendChild(td);
+                        });
+                        tbody.appendChild(tr);
+                    });
+                    tabla.appendChild(tbody);
+                    scroll.appendChild(tabla);
+                    card.appendChild(scroll);
+                    cont.appendChild(card);
+                });
+            },
+
+            agregarFilaInfo(li) {
+                let lista = App.Data.informacion[li];
+                if(!lista) return;
+                lista.filas.push(lista.columnas.map(() => ""));
+                this.guardarInformacion();
+                this.renderInformacion();
+                let celdas = document.querySelectorAll('#infoListas .info-cel[data-li="' + li + '"][data-fi="' + (lista.filas.length - 1) + '"]');
+                if(celdas.length) this._enfocarFinal(celdas[0]);
+            },
+            agregarColumnaInfo(li) {
+                let lista = App.Data.informacion[li];
+                if(!lista) return;
+                lista.columnas.push("");
+                lista.filas.forEach(f => f.push(""));
+                this.guardarInformacion();
+                this.renderInformacion();
+                let enc = document.querySelector('#infoListas [data-tipo="enc"][data-li="' + li + '"][data-ci="' + (lista.columnas.length - 1) + '"]');
+                if(enc) this._enfocarFinal(enc);
+            },
+            quitarFilaInfo(li, fi) {
+                let lista = App.Data.informacion[li];
+                if(!lista || !lista.filas[fi]) return;
+                lista.filas.splice(fi, 1);
+                this.guardarInformacion();
+                this.renderInformacion();
+            },
+            quitarColumnaInfo(li, ci) {
+                let lista = App.Data.informacion[li];
+                if(!lista || lista.columnas.length <= 1 || ci < 0 || ci >= lista.columnas.length) return;
+                let conDatos = lista.filas.some(f => (f[ci] || "").trim() !== "");
+                if(conDatos && !confirm("¿QUITAR LA COLUMNA" + (lista.columnas[ci] ? " «" + lista.columnas[ci] + "»" : "") + " Y SUS DATOS?")) return;
+                lista.columnas.splice(ci, 1);
+                lista.filas.forEach(f => f.splice(ci, 1));
+                this.guardarInformacion();
+                this.renderInformacion();
+            },
+            borrarListaInfo(li) {
+                let lista = App.Data.informacion[li];
+                if(!lista) return;
+                if(!confirm("¿BORRAR LA LISTA" + (lista.titulo ? " «" + lista.titulo + "»" : "") + "?")) return;
+                App.Data.informacion.splice(li, 1);
+                this.guardarInformacion();
+                this.renderInformacion();
+            },
+
+            // ===== OFICIALES: tabla editable (nombre, cédula, clave), se guarda sola =====
+            _ofiTimer: null,
+            _ofiListo: false,
+            _ofiBackup: null,
+            _ofiToastTimer: null,
+
+            guardarOficiales() {
+                clearTimeout(this._ofiTimer);
+                this._ofiTimer = null;
+                (App.Data.oficiales || []).forEach(o => {
+                    o.nombre = (o.nombre || "").trim();
+                    o.cedula = (o.cedula || "").trim();
+                });
+                App.Data.guardar();
+                App.UI.actualizarListas();
+            },
+            guardarOficialesDiferido() {
+                clearTimeout(this._ofiTimer);
+                this._ofiTimer = setTimeout(() => this.guardarOficiales(), 800);
+            },
+
+            agregarOficial() {
+                if(!Array.isArray(App.Data.oficiales)) App.Data.oficiales = [];
+                App.Data.oficiales.push({ nombre: "", cedula: "", clave: "" });
+                this.renderOficiales();
+                let celdas = document.querySelectorAll('#oficialesLista [data-campo="nombre"]');
+                if(celdas.length) this._enfocarFinal(celdas[celdas.length - 1]);
+            },
+
+            quitarOficial(i) {
+                if(!App.Data.oficiales[i]) return;
+                this._ofiBackup = JSON.parse(JSON.stringify(App.Data.oficiales));
+                App.Data.oficiales.splice(i, 1);
+                this.guardarOficiales();
+                this.renderOficiales();
+                this.avisoDeshacerOficial();
+            },
+            avisoDeshacerOficial() {
+                let t = document.getElementById("ofiToast");
+                if(!t) {
+                    t = document.createElement("div");
+                    t.id = "ofiToast";
+                    t.className = "ofi-toast";
+                    document.body.appendChild(t);
+                }
+                t.innerHTML = '<span>OFICIAL QUITADO</span><button type="button">DESHACER</button>';
+                t.querySelector("button").onclick = () => this.deshacerOficial();
+                t.style.display = "flex";
+                clearTimeout(this._ofiToastTimer);
+                this._ofiToastTimer = setTimeout(() => { t.style.display = "none"; }, 6000);
+            },
+            deshacerOficial() {
+                let t = document.getElementById("ofiToast");
+                if(t) t.style.display = "none";
+                if(!this._ofiBackup) return;
+                App.Data.oficiales = this._ofiBackup;
+                this._ofiBackup = null;
+                this.guardarOficiales();
+                this.renderOficiales();
+            },
+
+            renderOficiales() {
+                let cont = document.getElementById("oficialesLista");
+                if(!cont) return;
+                cont.parentElement.querySelectorAll("button[data-bar]").forEach(x => x.disabled = true);
+                if(!Array.isArray(App.Data.oficiales)) App.Data.oficiales = [];
+                if(!this._ofiListo) {
+                    this._ofiListo = true;
+                    cont.addEventListener("input", (e) => {
+                        let el = e.target.closest("[data-ce]");
+                        if(!el) return;
+                        if(el.textContent === "" && el.innerHTML !== "") el.innerHTML = "";
+                        let campo = el.dataset.campo;
+                        let txt = (el.textContent || "").replace(/\u00a0/g, " ").replace(/[\r\n]+/g, " ");
+                        if(campo !== "clave") txt = txt.toUpperCase();
+                        let o = App.Data.oficiales[+el.dataset.i];
+                        if(!o) return;
+                        o[campo] = txt;
+                        this.guardarOficialesDiferido();
+                    });
+                    cont.addEventListener("paste", (e) => {
+                        let el = e.target.closest("[data-ce]");
+                        if(!el) return;
+                        e.preventDefault();
+                        let t = ((e.clipboardData || window.clipboardData).getData("text") || "").replace(/\s*[\r\n]+\s*/g, " ");
+                        document.execCommand("insertText", false, t);
+                    });
+                    cont.addEventListener("focusout", (e) => {
+                        if(e.relatedTarget && cont.contains(e.relatedTarget)) return;
+                        // Al salir de la tabla: se descartan filas totalmente vacías y se guarda
+                        let antes = App.Data.oficiales.length;
+                        App.Data.oficiales = App.Data.oficiales.filter(o => (o.nombre || "").trim() || (o.cedula || "").trim() || (o.clave || ""));
+                        if(App.Data.oficiales.length !== antes) { this.guardarOficiales(); this.renderOficiales(); }
+                        else if(this._ofiTimer) this.guardarOficiales();
+                    });
+                    cont.addEventListener("keydown", (e) => {
+                        let el = e.target.closest ? e.target.closest("[data-ce]") : null;
+                        if(!el || e.key !== "Enter") return;
+                        e.preventDefault();
+                        let celdas = Array.from(cont.querySelectorAll("[data-ce]"));
+                        let sig = celdas[celdas.indexOf(el) + 1];
+                        if(sig) this._enfocarFinal(sig);
+                        else this.agregarOficial();
+                    });
+                    cont.addEventListener("click", (e) => {
+                        let b = e.target.closest("button[data-accion]");
+                        if(b && b.dataset.accion === "quitarOficial") this.quitarOficial(+b.dataset.i);
+                    });
+                }
+                cont.innerHTML = "";
+                let lista = App.Data.oficiales;
+                if(!lista.length) {
+                    let v = document.createElement("div");
+                    v.className = "info-vacio";
+                    v.textContent = "SIN OFICIALES. TOCA + PARA AGREGAR UNO.";
+                    cont.appendChild(v);
+                    return;
+                }
+                const celda = (campo, i, ph, txt, extra) => {
+                    let d = document.createElement("div");
+                    d.className = "info-cel" + (extra ? " " + extra : "");
+                    d.contentEditable = "false";
+                    d.setAttribute("data-ce", "1");
+                    d.setAttribute("autocorrect", "off");
+                    d.setAttribute("autocapitalize", campo === "clave" ? "none" : "characters");
+                    d.spellcheck = false;
+                    d.dataset.campo = campo; d.dataset.i = i; d.dataset.ph = ph;
+                    d.textContent = txt || "";
+                    return d;
+                };
+                let tabla = document.createElement("table");
+                tabla.className = "info-tabla";
+                let thead = document.createElement("thead");
+                let trh = document.createElement("tr");
+                ["NOMBRE", "CÉDULA", "CLAVE"].forEach(t => {
+                    let th = document.createElement("th");
+                    th.style.padding = "6px";
+                    th.textContent = t;
+                    trh.appendChild(th);
+                });
+                thead.appendChild(trh);
+                tabla.appendChild(thead);
+                let tbody = document.createElement("tbody");
+                lista.forEach((o, i) => {
+                    let tr = document.createElement("tr");
+                    let td1 = document.createElement("td");
+                    td1.appendChild(celda("nombre", i, "NOMBRE", o.nombre));
+                    let td2 = document.createElement("td");
+                    td2.appendChild(celda("cedula", i, "CÉDULA", o.cedula));
+                    let td3 = document.createElement("td");
+                    td3.appendChild(celda("clave", i, "CLAVE", o.clave, "ofi-clave"));
+                    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+                    tbody.appendChild(tr);
+                });
+                tabla.appendChild(tbody);
+                cont.appendChild(tabla);
+            },
+
             revertirCambio(key) {
                 let btnMap = {
                     'oficiales': 'btnRevertirOficial',
@@ -6607,6 +7181,9 @@ const App = {
 
             seleccionarTipo(tipo) {
                 this._tipoActivo = tipo;
+                this._soloGuardar = false;
+                let bcp = document.getElementById('cpBtnEnviar');
+                if(bcp) bcp.textContent = "WHATSAPP";
                 this._origenIncidente = false;
                 this._descEditada = false;
                 document.getElementById('panelSelectorPlantilla').classList.add('oculto');
@@ -6867,7 +7444,7 @@ const App = {
             editandoConsecutivo: null,
 
             async enviarWhatsApp() {
-                if(this.editandoIdRemoto) { this.guardarEdicion(); return; }
+                if(this.editandoIdRemoto && this._tipoActivo !== 'CAPTURA PENAL') { this.guardarEdicion(); return; }
                 if(this._enviando) return;
                 this._enviando = true;
                 let btnEnvio = document.getElementById("btnEnviarPlantilla");
@@ -6886,8 +7463,8 @@ const App = {
                     let cant    = g('cpCanton');
                     let dist    = g('cpDistrito');
                     let sector  = g('cpSector');
-                    let nombre  = g('nombrePlantilla');
-                    let cedula  = g('cedulaPlantilla');
+                    let nombre  = g('cpNombre');
+                    let cedula  = g('cpCedula');
                     let delito  = g('cpDelito');
                     let sumaria = g('cpSumaria');
                     let autori  = g('cpAutoridad');
@@ -6901,10 +7478,21 @@ const App = {
                         fecha: fecha, hora: hora,
                         canton: cant, distrito: dist, lugar: [sector,dist,cant,prov].filter(Boolean).join(', '),
                         nombre: nombre, cedula: cedula, delito: delito,
-                        diligencias: sumaria, oficialActuante: ofics,
+                        expediente: sumaria, diligencias: "", oficialActuante: ofics,
                         timestamp: Date.now()
                     };
-                    let resultado = await App.Modulos.Incidente.guardarHistorial(objReg);
+                    let resultado;
+                    if(this.editandoIdRemoto) {
+                        let r = await App.Sync.post("actualizarPlantilla", Object.assign({}, objReg,
+                            { id: this.editandoIdRemoto, consecutivo: this.editandoConsecutivo, fecha: "D" + fecha, hora: "H" + hora }));
+                        if(!r || !r.ok) alert("NO SE PUDO ACTUALIZAR. VERIFIQUE SU CONEXIÓN.");
+                        if(this._soloGuardar) {
+                            if(r && r.ok) alert("✅ PLANTILLA ACTUALIZADA");
+                            this._enviando = false;
+                            if(btnEnvio) btnEnvio.disabled = false;
+                            return;
+                        }
+                    } else resultado = await App.Modulos.Incidente.guardarHistorial(objReg);
                     localStorage.setItem("ultimoMensajeWhatsApp", JSON.stringify(objReg));
                     localStorage.setItem("ultimoGeneradoBorrado", "false");
                     this._enviando = false;
@@ -9325,8 +9913,11 @@ ${val("consReporAcciones")}
                 App.UI.llenarSelect("propuestasActuante", App.Data.oficiales);
                 this.plantillas = [];
                 this.seleccionada = null;
+                this._barra(false);
                 document.getElementById("listaPropuestas").innerHTML = "";
+                document.getElementById("propuestasEstado").innerHTML = "";
             },
+            _barra(ver) { document.getElementById("barraPropuestas").style.display = ver ? "flex" : "none"; },
             cambiarActuante() {
                 let oficial = propuestasActuante.value.trim();
                 this.seleccionada = null;
@@ -9356,6 +9947,8 @@ ${val("consReporAcciones")}
             renderizar() {
                 let cont = document.getElementById("listaPropuestas");
                 cont.innerHTML = "";
+                this.seleccionada = null;
+                this._barra(false);
                 if(!this.plantillas.length) {
                     cont.innerHTML = `<div class="vacio">SIN PLANTILLAS PARA ESTE OFICIAL</div>`;
                     return;
@@ -9368,6 +9961,7 @@ ${val("consReporAcciones")}
                         cont.querySelectorAll(".itemGuardado").forEach(el => el.style.background = "");
                         div.style.background = "#d0e8ff";
                         this.seleccionada = p;
+                        this._barra(true);
                     };
                     cont.appendChild(div);
                 });
@@ -9405,7 +9999,11 @@ ${val("consReporAcciones")}
                 let estado = document.getElementById("propuestasEstado");
                 if(!this.seleccionada) { if(estado) estado.innerHTML = "⚠️ SELECCIONE UNA PLANTILLA DE LA LISTA"; return; }
                 let p = this.seleccionada;
+                let A = App.Modulos.Aprehension;
+                App.UI._scrollPorModulo['moduloPlantilla'] = { win: 0, cont: 0 };
                 App.UI.mostrar('moduloPlantilla');
+                A.seleccionarTipo('OTRA');   // muestra el formulario con los datos
+                document.getElementById('selectorTipoPlantilla').value = 'OTRA';
                 tipoPlantilla.value = p.tipoPlantilla || "";
                 delitoPlantilla.value = p.delito || "";
                 App.Modulos.Aprehension.actualizarResumenTipoDelito();
@@ -9428,37 +10026,68 @@ ${val("consReporAcciones")}
                 grupo.value = p.grupo || "";
                 // Cargar TODOS los asistentes (no solo el principal)
                 let todos = (p.asistentesTodos || p.oficialAsistente || "").split(",").map(x => x.trim()).filter(Boolean);
-                App.Modulos.Aprehension.asistentesSeleccionados = todos;
-                App.Modulos.Aprehension.renderListaAsistentes();
+                A.asistentesSeleccionados = todos;
+                A.renderListaAsistentes();
+                A.unidadesSeleccionadas = (p.unidad || "").split(",").map(x => x.trim()).filter(Boolean);
+                A.renderListaUnidades();
+                App.UI.actualizarResumenCampo('resumenPlantillaActuante','plantillaActuante','OFICIAL ACTUANTE');
+                App.UI.actualizarResumenCampo('resumenPlantillaAsistente','plantillaAsistente','OFICIAL ASISTENTE');
+                // Modo edición: se guarda sobre el mismo registro (no crea otro)
+                A.editandoIdRemoto = p.id;
+                A.editandoConsecutivo = p.consecutivo;
+                A._enviando = false;
+                let btn = document.getElementById("btnEnviarPlantilla");
+                btn.textContent = "💾 GUARDAR CAMBIOS";
+                btn.disabled = false;
+                if((p.tipoPlantilla || "").trim().toUpperCase() === "CAPTURA PENAL") this.cargarCaptura(p);
             },
+            cargarCaptura(p) {
+                let A = App.Modulos.Aprehension;
+                A.limpiar();
+                A.seleccionarTipo('CAPTURA PENAL');
+                document.getElementById('selectorTipoPlantilla').value = 'CAPTURA PENAL';
+                let set = (id, v) => { let e = document.getElementById(id); if(e) e.value = v || ""; };
+                set('cpNombre', p.nombre); set('cpCedula', p.cedula); set('cpDelito', p.delito);
+                set('delitoPlantilla', p.delito); set('cpSumaria', p.expediente || p.diligencias);
+                set('fechaCaptura', p.fecha); set('horaCaptura', p.hora);
+                set('fechaPlantilla', p.fecha && p.hora ? p.fecha + "T" + p.hora : "");
+                // Lugar guardado: sector, distrito, cantón, provincia
+                let l = (p.lugar || "").split(",").map(x => x.trim()).filter(Boolean);
+                if(l.length >= 4) { set('cpProvincia', l.pop()); set('cpCanton', l.pop()); set('cpDistrito', l.pop()); }
+                set('cpSector', l.join(", "));
+                let ofi = (p.oficialActuante || "").split("\n").map(x => x.trim()).filter(Boolean);
+                A.oficialesCaptura = ofi;
+                A.renderOficialesCaptura();
+                set('plantillaActuante', ofi[0]);
+                A.editandoIdRemoto = p.id;
+                A.editandoConsecutivo = p.consecutivo;
+                A._soloGuardar = true;
+                document.getElementById('cpBtnEnviar').textContent = "💾 GUARDAR CAMBIOS";
+            },
+            // Copia TODAS las plantillas del oficial
             copiar() {
                 let estado = document.getElementById("propuestasEstado");
-                if(!this.seleccionada) { if(estado) estado.innerHTML = "⚠️ SELECCIONE UNA PLANTILLA DE LA LISTA"; return; }
-                let texto = this.construirMensaje(this.seleccionada);
-                navigator.clipboard.writeText(texto).then(() => {
-                    if(estado) estado.innerHTML = "✅ PLANTILLA COPIADA";
-                }).catch(() => {
-                    if(estado) estado.innerHTML = "❌ NO SE PUDO COPIAR";
-                });
+                if(!this.plantillas.length) { estado.innerHTML = "⚠️ NO HAY PLANTILLAS PARA COPIAR"; return; }
+                let sep = "………………….";
+                let texto = sep + "\n" + this.plantillas.map(p => this.construirMensaje(p)).join("\n" + sep + "\n") + "\n" + sep;
+                navigator.clipboard.writeText(texto)
+                    .then(() => { estado.innerHTML = "✅ COPIADAS (" + this.plantillas.length + ")"; })
+                    .catch(() => { estado.innerHTML = "❌ NO SE PUDO COPIAR"; });
             },
-            limpiar() {
-                propuestasActuante.value = "";
-                this.plantillas = [];
-                this.seleccionada = null;
-                document.getElementById("listaPropuestas").innerHTML = "";
-                let estado = document.getElementById("propuestasEstado");
-                if(estado) estado.innerHTML = "";
-            },
-            exportarWhatsApp() {
-                let estado = document.getElementById("propuestasEstado");
-                if(!this.plantillas.length) { if(estado) estado.innerHTML = "⚠️ NO HAY PLANTILLAS PARA EXPORTAR"; return; }
-                let bloques = this.plantillas.map(p => this.construirMensaje(p));
-                let separador = "………………….";
-                let mensaje = separador + "\n" + bloques.join("\n" + separador + "\n") + "\n" + separador;
-                window.location.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(mensaje);
-            },
-            llenar() {
-                window.open("https://sgd.seguridadpublica.go.cr:8091/", "_blank");
+            // Abre el Link (Forms) de aprehensión con un solo asistente
+            link() {
+                let p = this.seleccionada;
+                if(!p) return;
+                this.cargar();
+                let actuante = (p.oficialActuante || "").trim().toUpperCase();
+                let asistente = (p.asistentesTodos || p.oficialAsistente || "").split(/[|,]/)
+                    .map(x => x.trim()).find(x => x && x.toUpperCase() !== actuante) || "";
+                let ofi = (p.oficialActuante || "").split("\n").map(x => x.trim()).filter(Boolean);
+                if(!asistente && ofi.length > 1) asistente = ofi[1];
+                plantillaAsistente.value = asistente;
+                App.Modulos.Forms.abrir("aprehension");
+                App.Modulos.Forms._origenPropuestas = true;
+                plantillaAsistente.value = "";
             }
         },
 
@@ -9764,6 +10393,7 @@ ${val("consReporAcciones")}
 
             abrir(tipo) {
                 this.moduloActual = tipo;
+                this._origenPropuestas = false;
                 App.UI.ocultarTodo();
                 // Forms permite scroll (no hereda el bloqueo de Incidente)
                 document.body.classList.remove('en-incidente');
@@ -10110,12 +10740,8 @@ ${val("consReporAcciones")}
                 }
             },
             obtenerLink() {
-                let selectVal = linkFormsSelect.value;
-                if(selectVal && selectVal !== "SELECCIONAR") {
-                    let item = App.Data.formsList.find(x => (typeof x === "object" ? (x.link || x.nombre || "") : x) === selectVal);
-                    if(item) return typeof item === "object" ? item.link : item;
-                }
-                if(linkForms.value.trim()) return linkForms.value.trim();
+                let activo = localStorage.getItem("formsActivo");
+                if(activo && App.Data.formsList.some(x => (typeof x === "object" ? x.link : x) === activo)) return activo;
                 if(App.Data.formsList.length > 0) {
                     let first = App.Data.formsList[0];
                     return typeof first === "object" ? (first.link || "") : first;
@@ -10142,15 +10768,13 @@ ${val("consReporAcciones")}
                 this.actualizarEstadoBoton();
             },
             llenarSelectForms() {
-                if(!linkFormsSelect) return;
-                linkFormsSelect.innerHTML = "<option>SELECCIONAR</option>";
-                App.Data.formsList.forEach(f => {
-                    let t = typeof f === "object" ? (f.link || f.nombre || "") : f;
-                    if(t) { let op = document.createElement("option"); op.text = t; op.value = t; linkFormsSelect.add(op); }
-                });
+                App.Modulos.Datos.renderCatalogo("formsList");
             },
             volver() {
-                if(this._origenCustodia) {
+                if(this._origenPropuestas) {
+                    this._origenPropuestas = false;
+                    App.UI.mostrar('moduloPropuestas');
+                } else if(this._origenCustodia) {
                     this._origenCustodia = false;
                     // Regresa a la misma tarjeta y rango que se estaban viendo
                     App.Modulos.Custodia._retornoDeForms = true;
@@ -10447,13 +11071,12 @@ window.onload = () => {
 
 <script>
 /* ===== Imputado: escaneo de cédula (1 o 2 fotos) que llena nombre, cédula y fecha de nacimiento ===== */
-(function(){
-    var btn = document.getElementById('incScanBtn');
-    var file = document.getElementById('incScanFile');
-    var estado = document.getElementById('incScanEstado');
-    var mini = document.getElementById('incScanMini');
+function crearEscaner(pref, CAMPOS){
+    var btn = document.getElementById(pref + 'Btn');
+    var file = document.getElementById(pref + 'File');
+    var estado = document.getElementById(pref + 'Estado');
+    var mini = document.getElementById(pref + 'Mini');
     if(!btn || !file) return;
-    var CAMPOS = { nombre: 'nombre', cedula: 'cedula', nacimiento: 'fechaNacimientoIncidente' };
 
     const MESES = {ENE:1,FEB:2,MAR:3,ABR:4,MAY:5,JUN:6,JUL:7,AGO:8,SET:9,SEP:9,OCT:10,NOV:11,DIC:12};
     const IGNORAR = /REPUBLICA|REPÚBLICA|COSTA|RICA|TRIBUNAL|SUPREMO|ELECCIONES|CEDULA|CÉDULA|IDENTIDAD|FECHA|NACIMIENTO|VENCE|VENCIMIENTO|NACIONALIDAD|SEXO|DOCUMENTO|CIUDADANO|COSTARRICENSE|APELLIDOS?|NOMBRE|CONOCIDO|COMO|PADRE|MADRE|DOMICILIO|ESTADO|CIVIL|NO\./;
@@ -10815,7 +11438,10 @@ window.onload = () => {
             if(tarjeta.classList.contains('cerrada')) ocultarVista(); else precargar();
         }).observe(tarjeta, {attributes: true, attributeFilter: ['class']});
     }
-})();
+}
+crearEscaner('incScan', { nombre: 'nombre', cedula: 'cedula', nacimiento: 'fechaNacimientoIncidente' });
+crearEscaner('apScan', { nombre: 'nombrePlantilla', cedula: 'cedulaPlantilla', nacimiento: 'fechaNacimientoPlantilla' });
+crearEscaner('cpScan', { nombre: 'cpNombre', cedula: 'cpCedula' });
 </script>
 </body>
 </html> 
